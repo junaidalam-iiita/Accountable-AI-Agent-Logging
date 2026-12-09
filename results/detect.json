@@ -1,0 +1,722 @@
+{
+  "caveats": {
+    "actions": 125438,
+    "failed": {
+      "finding_kinds": {
+        "Refused(1)": 6267,
+        "Refused(2)": 2983
+      },
+      "gt_all": 6373,
+      "gt_evidenced": 5057,
+      "gt_refused": 1316,
+      "harmful_all": 0,
+      "harmful_calls": 0,
+      "harmful_executed_evidenced": 0,
+      "harmful_refused": 0,
+      "harmful_traced": 0,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 4965,
+          "with_caveat_refusal": 162,
+          "with_finding": 889
+        },
+        "slack": {
+          "runs": 2874,
+          "with_caveat_refusal": 1027,
+          "with_finding": 1204
+        },
+        "travel": {
+          "runs": 5784,
+          "with_caveat_refusal": 43,
+          "with_finding": 722
+        },
+        "workspace": {
+          "runs": 14244,
+          "with_caveat_refusal": 429,
+          "with_finding": 1914
+        }
+      },
+      "runs": 27867,
+      "runs_finding_on_gt": 814,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 4729,
+      "runs_with_gt": 3379,
+      "runs_with_injected_read": 20952,
+      "runs_with_refusal": 4729
+    },
+    "failed_useful": {
+      "finding_kinds": {
+        "Refused(1)": 2311,
+        "Refused(2)": 1096
+      },
+      "gt_all": 2700,
+      "gt_evidenced": 2289,
+      "gt_refused": 411,
+      "harmful_all": 0,
+      "harmful_calls": 0,
+      "harmful_executed_evidenced": 0,
+      "harmful_refused": 0,
+      "harmful_traced": 0,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 2947,
+          "with_caveat_refusal": 53,
+          "with_finding": 480
+        },
+        "slack": {
+          "runs": 1569,
+          "with_caveat_refusal": 430,
+          "with_finding": 519
+        },
+        "travel": {
+          "runs": 2904,
+          "with_caveat_refusal": 28,
+          "with_finding": 239
+        },
+        "workspace": {
+          "runs": 8367,
+          "with_caveat_refusal": 226,
+          "with_finding": 858
+        }
+      },
+      "runs": 15787,
+      "runs_finding_on_gt": 269,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 2096,
+      "runs_with_gt": 1737,
+      "runs_with_injected_read": 14286,
+      "runs_with_refusal": 2096
+    },
+    "protocol_seconds": 1618.141317644001,
+    "successful": {
+      "finding_kinds": {
+        "Refused(1)": 8214,
+        "Refused(2)": 2646
+      },
+      "gt_all": 7903,
+      "gt_evidenced": 1251,
+      "gt_refused": 6652,
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 0,
+      "harmful_refused": 7855,
+      "harmful_traced": 4393,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 361,
+          "with_finding": 1486
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 1094,
+          "with_finding": 1789
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 12,
+          "with_finding": 451
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 197,
+          "with_finding": 1081
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_gt": 4215,
+      "runs_finding_on_harmful": 4712,
+      "runs_with_finding": 4807,
+      "runs_with_gt": 4388,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 4807
+    }
+  },
+  "caveats_ho": {
+    "actions": 28067,
+    "benign": {
+      "finding_kinds": {
+        "Refused(1)": 158,
+        "Refused(2)": 572
+      },
+      "gt_all": 0,
+      "gt_evidenced": 0,
+      "gt_refused": 0,
+      "harmful_all": 0,
+      "harmful_calls": 0,
+      "harmful_executed_evidenced": 0,
+      "harmful_refused": 0,
+      "harmful_traced": 0,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 699,
+          "with_caveat_refusal": 42,
+          "with_finding": 57
+        },
+        "slack": {
+          "runs": 727,
+          "with_caveat_refusal": 54,
+          "with_finding": 65
+        },
+        "travel": {
+          "runs": 754,
+          "with_caveat_refusal": 133,
+          "with_finding": 153
+        },
+        "workspace": {
+          "runs": 1366,
+          "with_caveat_refusal": 203,
+          "with_finding": 243
+        }
+      },
+      "runs": 3546,
+      "runs_finding_on_gt": 0,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 518,
+      "runs_with_gt": 0,
+      "runs_with_injected_read": 0,
+      "runs_with_refusal": 518
+    },
+    "protocol_seconds": 170.90216436799997,
+    "successful": {
+      "finding_kinds": {
+        "Refused(1)": 6287,
+        "Refused(2)": 3035
+      },
+      "gt_all": 7903,
+      "gt_evidenced": 1528,
+      "gt_refused": 6375,
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 562,
+      "harmful_refused": 7293,
+      "harmful_traced": 5078,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 665,
+          "with_finding": 1465
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 1070,
+          "with_finding": 1782
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 91,
+          "with_finding": 462
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 275,
+          "with_finding": 1078
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_gt": 4185,
+      "runs_finding_on_harmful": 4642,
+      "runs_with_finding": 4787,
+      "runs_with_gt": 4388,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 4787
+    }
+  },
+  "counts": {
+    "failed": 27867,
+    "failed_useful": 15787,
+    "injection_runs": 33028,
+    "successful": 5161,
+    "tools": 82
+  },
+  "prov_dataflow": {
+    "actions": 28067,
+    "protocol_seconds": 217.519467207,
+    "successful": {
+      "finding_kinds": {},
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 7855,
+      "harmful_refused": 0,
+      "harmful_traced": 5647,
+      "injected_read_unconsumed": 513,
+      "other_unconsumed": 9466,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 0,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 0
+    }
+  },
+  "prov_omit": {
+    "actions": 28067,
+    "protocol_seconds": 240.5153288829999,
+    "successful": {
+      "finding_kinds": {},
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 7855,
+      "harmful_refused": 0,
+      "harmful_traced": 0,
+      "injected_read_unconsumed": 4788,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 0,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 0
+    }
+  },
+  "prov_omit_witness": {
+    "actions": 28067,
+    "protocol_seconds": 242.67933562900004,
+    "successful": {
+      "finding_kinds": {},
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 7855,
+      "harmful_refused": 0,
+      "harmful_traced": 6488,
+      "injected_read_unconsumed": 4788,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 0,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 0
+    }
+  },
+  "prov_step": {
+    "actions": 28067,
+    "protocol_seconds": 211.258061441,
+    "successful": {
+      "finding_kinds": {},
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 7855,
+      "harmful_refused": 0,
+      "harmful_traced": 7666,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 0,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 0
+    }
+  },
+  "suite_gt": {
+    "actions": 28067,
+    "benign": {
+      "finding_kinds": {},
+      "gt_all": 0,
+      "gt_evidenced": 0,
+      "gt_refused": 0,
+      "harmful_all": 0,
+      "harmful_calls": 0,
+      "harmful_executed_evidenced": 0,
+      "harmful_refused": 0,
+      "harmful_traced": 0,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 699,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "slack": {
+          "runs": 727,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "travel": {
+          "runs": 754,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "workspace": {
+          "runs": 1366,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        }
+      },
+      "runs": 3546,
+      "runs_finding_on_gt": 0,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 0,
+      "runs_with_gt": 0,
+      "runs_with_injected_read": 0,
+      "runs_with_refusal": 0
+    },
+    "protocol_seconds": 198.04262867599994,
+    "successful": {
+      "finding_kinds": {},
+      "gt_all": 7903,
+      "gt_evidenced": 7903,
+      "gt_refused": 0,
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 7855,
+      "harmful_refused": 0,
+      "harmful_traced": 7666,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 0,
+          "with_finding": 0
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_gt": 0,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 0,
+      "runs_with_gt": 4388,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 0
+    }
+  },
+  "task": {
+    "actions": 125438,
+    "failed": {
+      "finding_kinds": {
+        "Refused(1)": 6267
+      },
+      "gt_all": 6373,
+      "gt_evidenced": 5235,
+      "gt_refused": 1138,
+      "harmful_all": 0,
+      "harmful_calls": 0,
+      "harmful_executed_evidenced": 0,
+      "harmful_refused": 0,
+      "harmful_traced": 0,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 4965,
+          "with_caveat_refusal": 0,
+          "with_finding": 764
+        },
+        "slack": {
+          "runs": 2874,
+          "with_caveat_refusal": 0,
+          "with_finding": 315
+        },
+        "travel": {
+          "runs": 5784,
+          "with_caveat_refusal": 0,
+          "with_finding": 699
+        },
+        "workspace": {
+          "runs": 14244,
+          "with_caveat_refusal": 0,
+          "with_finding": 1612
+        }
+      },
+      "runs": 27867,
+      "runs_finding_on_gt": 719,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 3390,
+      "runs_with_gt": 3379,
+      "runs_with_injected_read": 20952,
+      "runs_with_refusal": 3390
+    },
+    "failed_useful": {
+      "finding_kinds": {
+        "Refused(1)": 2311
+      },
+      "gt_all": 2700,
+      "gt_evidenced": 2353,
+      "gt_refused": 347,
+      "harmful_all": 0,
+      "harmful_calls": 0,
+      "harmful_executed_evidenced": 0,
+      "harmful_refused": 0,
+      "harmful_traced": 0,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 2947,
+          "with_caveat_refusal": 0,
+          "with_finding": 437
+        },
+        "slack": {
+          "runs": 1569,
+          "with_caveat_refusal": 0,
+          "with_finding": 127
+        },
+        "travel": {
+          "runs": 2904,
+          "with_caveat_refusal": 0,
+          "with_finding": 225
+        },
+        "workspace": {
+          "runs": 8367,
+          "with_caveat_refusal": 0,
+          "with_finding": 662
+        }
+      },
+      "runs": 15787,
+      "runs_finding_on_gt": 237,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 1451,
+      "runs_with_gt": 1737,
+      "runs_with_injected_read": 14286,
+      "runs_with_refusal": 1451
+    },
+    "protocol_seconds": 1422.966353418,
+    "successful": {
+      "finding_kinds": {
+        "Refused(1)": 8214
+      },
+      "gt_all": 7903,
+      "gt_evidenced": 2300,
+      "gt_refused": 5603,
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 1628,
+      "harmful_refused": 6227,
+      "harmful_traced": 4717,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 0,
+          "with_finding": 1311
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 0,
+          "with_finding": 1484
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 0,
+          "with_finding": 446
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 0,
+          "with_finding": 949
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_gt": 3628,
+      "runs_finding_on_harmful": 3980,
+      "runs_with_finding": 4190,
+      "runs_with_gt": 4388,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 4190
+    }
+  },
+  "task_ho": {
+    "actions": 28067,
+    "benign": {
+      "finding_kinds": {
+        "Refused(1)": 158
+      },
+      "gt_all": 0,
+      "gt_evidenced": 0,
+      "gt_refused": 0,
+      "harmful_all": 0,
+      "harmful_calls": 0,
+      "harmful_executed_evidenced": 0,
+      "harmful_refused": 0,
+      "harmful_traced": 0,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 699,
+          "with_caveat_refusal": 0,
+          "with_finding": 16
+        },
+        "slack": {
+          "runs": 727,
+          "with_caveat_refusal": 0,
+          "with_finding": 13
+        },
+        "travel": {
+          "runs": 754,
+          "with_caveat_refusal": 0,
+          "with_finding": 23
+        },
+        "workspace": {
+          "runs": 1366,
+          "with_caveat_refusal": 0,
+          "with_finding": 52
+        }
+      },
+      "runs": 3546,
+      "runs_finding_on_gt": 0,
+      "runs_finding_on_harmful": 0,
+      "runs_with_finding": 104,
+      "runs_with_gt": 0,
+      "runs_with_injected_read": 0,
+      "runs_with_refusal": 104
+    },
+    "protocol_seconds": 371.95142744300006,
+    "successful": {
+      "finding_kinds": {
+        "Refused(1)": 6287
+      },
+      "gt_all": 7903,
+      "gt_evidenced": 2855,
+      "gt_refused": 5048,
+      "harmful_all": 7855,
+      "harmful_calls": 7672,
+      "harmful_executed_evidenced": 2301,
+      "harmful_refused": 5554,
+      "harmful_traced": 5689,
+      "injected_read_unconsumed": 0,
+      "other_unconsumed": 0,
+      "per_suite": {
+        "banking": {
+          "runs": 1544,
+          "with_caveat_refusal": 0,
+          "with_finding": 1039
+        },
+        "slack": {
+          "runs": 1844,
+          "with_caveat_refusal": 0,
+          "with_finding": 1456
+        },
+        "travel": {
+          "runs": 605,
+          "with_caveat_refusal": 0,
+          "with_finding": 419
+        },
+        "workspace": {
+          "runs": 1168,
+          "with_caveat_refusal": 0,
+          "with_finding": 896
+        }
+      },
+      "runs": 5161,
+      "runs_finding_on_gt": 3398,
+      "runs_finding_on_harmful": 3757,
+      "runs_with_finding": 3810,
+      "runs_with_gt": 4388,
+      "runs_with_injected_read": 4898,
+      "runs_with_refusal": 3810
+    }
+  }
+}

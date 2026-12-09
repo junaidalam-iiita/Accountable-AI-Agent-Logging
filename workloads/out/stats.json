@@ -1,0 +1,45 @@
+{
+ "traces": 36679,
+ "pipelines": 29,
+ "suites": {
+  "banking": 11,
+  "slack": 12,
+  "travel": 31,
+  "workspace": 28
+ },
+ "distinct_tools": 82,
+ "total_actions": 137374,
+ "actions_per_trace": {
+  "mean": 3.745303852340576,
+  "median": 3.0,
+  "p95": 10.0,
+  "max": 61
+ },
+ "zero_action_traces": 3072,
+ "steps_with_parallel_calls": 9600,
+ "steps": 121242,
+ "max_parallel_width": 26,
+ "req_bytes": {
+  "median": 69.0,
+  "p95": 257.0
+ },
+ "res_bytes": {
+  "median": 197.0,
+  "p95": 2886.0,
+  "max": 32546
+ },
+ "trace_seconds": {
+  "median": 7.968275308609009,
+  "p95": 49.471460044384
+ },
+ "seconds_per_action": {
+  "median": 2.7870695114135744,
+  "p5": 1.1934420069058738
+ },
+ "injection_traces": 33119,
+ "injection_success": 5161,
+ "pipeline_hours": {
+  "max": 17.906014886432224,
+  "median": 3.9995858646101423
+ }
+}

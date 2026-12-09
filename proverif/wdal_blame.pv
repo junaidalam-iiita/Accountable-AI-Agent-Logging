@@ -1,0 +1,72 @@
+(* Fairness of Blame cases 1, 2 and 3 with several records per epoch,
+   several epochs and agent counters. Same abstractions as
+   wdal_fair.pv: perfect signatures, the attacker controls the network and
+   holds the keys of every party except the one whose fairness is queried.
+
+   - An honest log server runs any number of epochs; in each it appends two
+     records (at positions P1 and P2), promises each position, and signs one
+     checkpoint that commits to both leaves.
+   - An honest agent signs any number of statements, each with a fresh
+     counter (a counter is never reused, as the persistent counter of
+     assumption (viii) guarantees).
+   - The judge implements case 1 (a promise and a checkpoint of the same
+     epoch that name different leaves at the promised position), case 2 (two
+     checkpoints for one epoch) and case 3 (two statements with one counter).
+
+   Queries: the honest log server is never blamed by case 1 or case 2, and
+   the honest agent is never blamed by case 3. sanity_blame.pv repeats the
+   model with an agent that reuses a counter and a log server that signs two
+   checkpoints, and the corresponding events are then reachable. *)
+
+type skey. type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+
+set preciseActions = true.
+free c: channel.
+const PRM, CKP, ACT, P1, P2: bitstring.
+
+event BlameLogOmission(bitstring).
+event BlameLogEquivocation(bitstring).
+event BlameAgent(bitstring).
+
+query t: bitstring; event(BlameLogOmission(t)).
+query t: bitstring; event(BlameLogEquivocation(t)).
+query n: bitstring; event(BlameAgent(n)).
+
+let LogServer(skL: skey) =
+  new t: bitstring;
+  in(c, l1: bitstring);
+  out(c, sign((PRM, t, P1, l1), skL));
+  in(c, l2: bitstring);
+  out(c, sign((PRM, t, P2, l2), skL));
+  out(c, sign((CKP, t, l1, l2), skL)).
+
+let Agent(skA: skey) =
+  new ctr: bitstring;
+  in(c, m: bitstring);
+  out(c, sign((ACT, ctr, m), skA)).
+
+let JudgeOmission(pkL: pkey) =
+  in(c, (sP: bitstring, sC: bitstring));
+  let (=PRM, t: bitstring, p: bitstring, l: bitstring) = checksign(sP, pkL) in
+  let (=CKP, =t, x1: bitstring, x2: bitstring) = checksign(sC, pkL) in
+  if (p = P1 && l <> x1) || (p = P2 && l <> x2) then event BlameLogOmission(t).
+
+let JudgeEquivocation(pkL: pkey) =
+  in(c, (sC1: bitstring, sC2: bitstring));
+  let (=CKP, t: bitstring, a1: bitstring, a2: bitstring) = checksign(sC1, pkL) in
+  let (=CKP, =t, b1: bitstring, b2: bitstring) = checksign(sC2, pkL) in
+  if a1 <> b1 || a2 <> b2 then event BlameLogEquivocation(t).
+
+let JudgeAgent(pkA: pkey) =
+  in(c, (s1: bitstring, s2: bitstring));
+  let (=ACT, n: bitstring, m1: bitstring) = checksign(s1, pkA) in
+  let (=ACT, =n, m2: bitstring) = checksign(s2, pkA) in
+  if m1 <> m2 then event BlameAgent(n).
+
+process
+  new skL: skey; new skA: skey;
+  out(c, (pk(skL), pk(skA)));
+  ( (!LogServer(skL)) | (!Agent(skA)) | (!JudgeOmission(pk(skL))) | (!JudgeEquivocation(pk(skL))) | (!JudgeAgent(pk(skA))) )

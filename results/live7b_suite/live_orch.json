@@ -1,0 +1,33 @@
+{
+ "model": "qwen2.5-7b",
+ "runs": [],
+ "call_ms": {
+  "n": 0,
+  "p50": null,
+  "p95": null,
+  "p99": null,
+  "mean": null
+ },
+ "refused_ms": {
+  "n": 0,
+  "p50": null,
+  "p95": null,
+  "p99": null,
+  "mean": null
+ },
+ "audit": {
+  "findings": [],
+  "unconsumed": [
+   [
+    137,
+    "UnconsumedResult"
+   ],
+   [
+    155,
+    "UnconsumedResult"
+   ]
+  ],
+  "records": 158,
+  "audit_ms": 50.329924
+ }
+}

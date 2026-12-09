@@ -1,0 +1,48 @@
+{
+ "runs": 4172,
+ "cite_new": {
+  "harmful_calls": 7314,
+  "direct_hit_pct": 52.242275088870656,
+  "ancestor_hit_pct": 100.0,
+  "mean_parents": 1.161197703035275,
+  "mean_ancestry": 2.7875307629204267,
+  "mean_prior_calls": 2.7875307629204267,
+  "mean_ancestry_share_pct": 100.0
+ },
+ "cite_all": {
+  "harmful_calls": 7314,
+  "direct_hit_pct": 100.0,
+  "ancestor_hit_pct": 100.0,
+  "mean_parents": 2.7875307629204267,
+  "mean_ancestry": 2.7875307629204267,
+  "mean_prior_calls": 2.7875307629204267,
+  "mean_ancestry_share_pct": 100.0
+ },
+ "cite_last_1": {
+  "harmful_calls": 7314,
+  "direct_hit_pct": 51.10746513535685,
+  "ancestor_hit_pct": 97.93546622914958,
+  "mean_parents": 1.0,
+  "mean_ancestry": 2.474979491386382,
+  "mean_prior_calls": 2.7875307629204267,
+  "mean_ancestry_share_pct": 93.69607219052921
+ },
+ "cite_last_3": {
+  "harmful_calls": 7314,
+  "direct_hit_pct": 88.36477987421384,
+  "ancestor_hit_pct": 99.8632759092152,
+  "mean_parents": 2.1119770303527483,
+  "mean_ancestry": 2.733798195242002,
+  "mean_prior_calls": 2.7875307629204267,
+  "mean_ancestry_share_pct": 99.2864989943117
+ },
+ "dataflow": {
+  "harmful_calls": 7314,
+  "direct_hit_pct": 76.08695652173913,
+  "ancestor_hit_pct": 77.35849056603773,
+  "mean_parents": 1.2227235438884332,
+  "mean_ancestry": 1.4535138091331692,
+  "mean_prior_calls": 2.7875307629204267,
+  "mean_ancestry_share_pct": 62.451130717640204
+ }
+}

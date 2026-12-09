@@ -1,0 +1,21 @@
+{
+  "crash": {
+    "actions": 2000,
+    "agent_crashes": 409,
+    "blamed": 0,
+    "epochs": 11,
+    "executions": 2000,
+    "findings": 0,
+    "receipts": 2000,
+    "second_receipts": 0,
+    "witness_crashes": 390
+  },
+  "flood": {
+    "bytes_per_refusal": 156.0,
+    "refusals": 2000,
+    "refusals_per_core_second": 389.21902911839214,
+    "refused": 2000,
+    "seal_ms_after_flood": 1.254589,
+    "us_per_refusal_all_roles": 2569.247455
+  }
+}

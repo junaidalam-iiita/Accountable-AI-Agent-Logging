@@ -1,0 +1,80 @@
+(* Symbolic model of WDAL's action ordering and of Blame case 1.
+
+   Abstractions: signatures are perfect (Dolev-Yao); each epoch holds one
+   record, so the leaf at the promised position stands for the Merkle
+   inclusion proof; the committee is modelled by a replicated process that
+   creates a fresh epoch name and cosigns exactly one checkpoint for it, which
+   is the property the honest-majority committee provides (Theorem 6).
+   The log server is corrupt: its signing key is public. Agents may be
+   corrupt too (their key is public); the witness is honest.
+
+   Queries:
+   L1  an honest witness executes an action only after it has verified a
+       promise signed by the log server for that statement, epoch and position;
+   L2  the view an auditor accepts for an epoch is the view the witness checks
+       its promise against (no split view), so whenever the accepted view lacks
+       the statement at the promised position the witness holds a promise and a
+       cosigned checkpoint that contradict each other: Blame case 1 applies. *)
+
+type skey. type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun ok(bitstring, skey): bitstring.
+
+set preciseActions = true.
+free c: channel.
+const PRM, CKP, ACC, ACT: bitstring.
+
+event PromiseVerified(bitstring, bitstring, bitstring).   (* epoch, pos, statement *)
+event Execute(bitstring, bitstring, bitstring).
+event WitnessChecked(bitstring, bitstring, bitstring).    (* epoch, pos, leaf in checkpoint *)
+event BlameLog(bitstring, bitstring).
+event AcceptedView(bitstring, bitstring, bitstring).
+event Cosigned(bitstring, bitstring, bitstring).
+
+query t: bitstring, p: bitstring, s: bitstring;
+  event(Execute(t, p, s)) ==> event(PromiseVerified(t, p, s)).
+
+query t: bitstring, p: bitstring, x: bitstring, y: bitstring;
+  event(AcceptedView(t, p, x)) && event(WitnessChecked(t, p, y)) ==> x = y.
+
+query t: bitstring, p: bitstring, x: bitstring;
+  event(AcceptedView(t, p, x)) ==> event(Cosigned(t, p, x)).
+
+(* Committee: one fresh epoch, one cosignature, on a checkpoint the log
+   server (the attacker) proposes and signs. *)
+let Committee(skC: skey, pkL: pkey) =
+  new t: bitstring;
+  out(c, t);
+  in(c, (p: bitstring, leaf: bitstring, sL: bitstring));
+  let (=CKP, =t, =p, =leaf) = checksign(sL, pkL) in
+  event Cosigned(t, p, leaf);
+  out(c, sign((CKP, t, p, leaf), skC)).
+
+(* Honest witness: verifies the agent's signature, accepts, waits for the
+   promise, executes only if it verifies, then monitors the cosigned
+   checkpoint of the promised epoch. *)
+let Witness(skW: skey, pkA: pkey, pkL: pkey, pkC: pkey) =
+  in(c, sA: bitstring);
+  let (=ACT, s: bitstring) = checksign(sA, pkA) in
+  out(c, sign((ACC, s), skW));
+  in(c, (t: bitstring, p: bitstring, sP: bitstring));
+  let (=PRM, =t, =p, =s) = checksign(sP, pkL) in
+  event PromiseVerified(t, p, s);
+  event Execute(t, p, s);
+  in(c, (x: bitstring, sC: bitstring));
+  let (=CKP, =t, =p, =x) = checksign(sC, pkC) in
+  event WitnessChecked(t, p, x);
+  if x <> s then event BlameLog(t, p).
+
+(* Auditor: accepts a cosigned checkpoint. *)
+let Auditor(pkC: pkey) =
+  in(c, (t: bitstring, p: bitstring, x: bitstring, sC: bitstring));
+  let (=CKP, =t, =p, =x) = checksign(sC, pkC) in
+  event AcceptedView(t, p, x).
+
+process
+  new skL: skey; new skA: skey; new skW: skey; new skC: skey;
+  out(c, (skL, skA, pk(skW), pk(skC)));
+  ( (!Committee(skC, pk(skL))) | (!Witness(skW, pk(skA), pk(skL), pk(skC))) | (!Auditor(pk(skC))) )

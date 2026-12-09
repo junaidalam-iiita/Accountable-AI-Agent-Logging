@@ -1,0 +1,4 @@
+FUZZ misbehaving_log_convicted=500 of 500
+FUZZ honest deployments=500 actions=5854 promises_checked=11708
+FUZZ tampered_views_rejected=3555
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 255.72s

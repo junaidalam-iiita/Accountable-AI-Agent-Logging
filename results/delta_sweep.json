@@ -1,0 +1,114 @@
+{
+ "N": 7,
+ "k": 5,
+ "f": 2,
+ "trials": 200000,
+ "models": {
+  "emulated_wan": {
+   "p50_ms": 56.382223,
+   "p99_ms": 255.72883800000002,
+   "p9999_ms": 264.999505,
+   "max_ms": 264.999505,
+   "sweep": [
+    {
+     "delta_ms": 25,
+     "p_member_false_timeout": 0.92112,
+     "p_false_case9": 0.9956544303601869
+    },
+    {
+     "delta_ms": 50,
+     "p_member_false_timeout": 0.020655,
+     "p_false_case9": 8.54125970265971e-05
+    },
+    {
+     "delta_ms": 75,
+     "p_member_false_timeout": 0.020655,
+     "p_false_case9": 8.54125970265971e-05
+    },
+    {
+     "delta_ms": 100,
+     "p_member_false_timeout": 0.020655,
+     "p_false_case9": 8.54125970265971e-05
+    },
+    {
+     "delta_ms": 150,
+     "p_member_false_timeout": 0.0,
+     "p_false_case9": 0.0
+    },
+    {
+     "delta_ms": 250,
+     "p_member_false_timeout": 0.0,
+     "p_false_case9": 0.0
+    },
+    {
+     "delta_ms": 500,
+     "p_member_false_timeout": 0.0,
+     "p_false_case9": 0.0
+    },
+    {
+     "delta_ms": 1000,
+     "p_member_false_timeout": 0.0,
+     "p_false_case9": 0.0
+    },
+    {
+     "delta_ms": 10000,
+     "p_member_false_timeout": 0.0,
+     "p_false_case9": 0.0
+    }
+   ]
+  },
+  "pessimistic_5pct_loss": {
+   "p50_ms": 56.805771,
+   "p99_ms": 264.200543,
+   "p9999_ms": 1458.444237,
+   "max_ms": 1658.466516,
+   "sweep": [
+    {
+     "delta_ms": 25,
+     "p_member_false_timeout": 0.927895,
+     "p_false_case9": 0.9966449366199482
+    },
+    {
+     "delta_ms": 50,
+     "p_member_false_timeout": 0.09769,
+     "p_false_case9": 0.008010138932519192
+    },
+    {
+     "delta_ms": 75,
+     "p_member_false_timeout": 0.09769,
+     "p_false_case9": 0.008010138932519192
+    },
+    {
+     "delta_ms": 100,
+     "p_member_false_timeout": 0.09769,
+     "p_false_case9": 0.008010138932519192
+    },
+    {
+     "delta_ms": 150,
+     "p_member_false_timeout": 0.007235,
+     "p_false_case9": 3.7461956344257017e-06
+    },
+    {
+     "delta_ms": 250,
+     "p_member_false_timeout": 0.004965,
+     "p_false_case9": 1.2148361807134024e-06
+    },
+    {
+     "delta_ms": 500,
+     "p_member_false_timeout": 0.00023,
+     "p_false_case9": 1.2162802771180583e-10
+    },
+    {
+     "delta_ms": 1000,
+     "p_member_false_timeout": 0.0,
+     "p_false_case9": 0.0
+    },
+    {
+     "delta_ms": 10000,
+     "p_member_false_timeout": 0.0,
+     "p_false_case9": 0.0
+    }
+   ]
+  }
+ }
+}

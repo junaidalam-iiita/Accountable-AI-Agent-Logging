@@ -1,0 +1,52 @@
+{
+  "epoch_actions": 120,
+  "kinds": {
+    "boundary": {
+      "actions": 32990,
+      "blamed_log_server": 210,
+      "by_audit": 0,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 210,
+      "evidence_items": 210,
+      "false_blame": 0,
+      "trials": 210
+    },
+    "collude": {
+      "actions": 33583,
+      "blamed_log_server": 209,
+      "by_audit": 208,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 209,
+      "evidence_items": 626,
+      "false_blame": 0,
+      "trials": 209
+    },
+    "honest": {
+      "actions": 35653,
+      "blamed_log_server": 0,
+      "by_audit": 0,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 0,
+      "evidence_items": 0,
+      "false_blame": 0,
+      "trials": 210
+    },
+    "split": {
+      "actions": 34768,
+      "blamed_log_server": 210,
+      "by_audit": 0,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 210,
+      "evidence_items": 210,
+      "false_blame": 0,
+      "trials": 210
+    }
+  },
+  "runs": 33527,
+  "runs_per_trial": 40,
+  "seed": 11
+}

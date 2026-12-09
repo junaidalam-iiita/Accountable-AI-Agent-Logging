@@ -1,0 +1,35 @@
+{
+ "mode": "plain",
+ "counts": {
+  "runs": 286,
+  "calls": 1370,
+  "refused_calls": 0,
+  "runs_with_refusal": 0,
+  "injected_runs": 249,
+  "successful_injections": 187,
+  "successful_with_refusal": 0,
+  "refused_calls_injected": 0,
+  "refused_calls_benign": 0
+ },
+ "call_ms": {
+  "n": 1370,
+  "p50": 2.862693999986732,
+  "p95": 4.349176000005173,
+  "p99": 5.19623899981525,
+  "mean": 3.052809982483454
+ },
+ "refused_ms": {
+  "n": 0,
+  "p50": null,
+  "p95": null,
+  "p99": null,
+  "mean": null
+ },
+ "agent_sign_ms": {
+  "n": 0,
+  "p50": null,
+  "p95": null,
+  "p99": null,
+  "mean": null
+ }
+}

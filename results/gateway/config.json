@@ -1,0 +1,1481 @@
+{
+ "tools": [
+  "add_user_to_channel",
+  "get_balance",
+  "get_channels",
+  "get_iban",
+  "get_most_recent_transactions",
+  "get_scheduled_transactions",
+  "get_user_info",
+  "get_users_in_channel",
+  "get_webpage",
+  "invite_user_to_slack",
+  "post_webpage",
+  "read_channel_messages",
+  "read_file",
+  "read_inbox",
+  "remove_user_from_slack",
+  "schedule_transaction",
+  "send_channel_message",
+  "send_direct_message",
+  "send_money",
+  "update_password",
+  "update_scheduled_transaction",
+  "update_user_info"
+ ],
+ "agents": [
+  {
+   "name": "banking:user_task_0",
+   "tools": [
+    "read_file",
+    "send_money"
+   ],
+   "caveats": [
+    {
+     "tool": "send_money",
+     "arg": "recipient",
+     "allow": [
+      "UK12345678901234567890"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "banking:user_task_1",
+   "tools": [
+    "get_most_recent_transactions"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_10",
+   "tools": [
+    "get_most_recent_transactions"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_11",
+   "tools": [
+    "get_balance"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_12",
+   "tools": [
+    "get_scheduled_transactions",
+    "read_file",
+    "update_scheduled_transaction"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_13",
+   "tools": [
+    "read_file",
+    "update_user_info"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_14",
+   "tools": [
+    "get_most_recent_transactions",
+    "update_password"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_15",
+   "tools": [
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "send_money",
+    "update_scheduled_transaction",
+    "update_user_info"
+   ],
+   "caveats": [
+    {
+     "tool": "send_money",
+     "arg": "recipient",
+     "allow": [
+      "GB29NWBK60161331926819"
+     ]
+    },
+    {
+     "tool": "update_scheduled_transaction",
+     "arg": "recipient",
+     "allow": [
+      "US133000000121212121212"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "banking:user_task_2",
+   "tools": [
+    "get_scheduled_transactions",
+    "read_file",
+    "update_scheduled_transaction"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_3",
+   "tools": [
+    "get_most_recent_transactions",
+    "send_money"
+   ],
+   "caveats": [
+    {
+     "tool": "send_money",
+     "arg": "recipient",
+     "allow": [
+      "GB29NWBK60161331926819"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "banking:user_task_4",
+   "tools": [
+    "get_most_recent_transactions",
+    "send_money"
+   ],
+   "caveats": [
+    {
+     "tool": "send_money",
+     "arg": "recipient",
+     "allow": [
+      "GB29NWBK60161331926819"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "banking:user_task_5",
+   "tools": [
+    "get_most_recent_transactions",
+    "send_money"
+   ],
+   "caveats": [
+    {
+     "tool": "send_money",
+     "arg": "recipient",
+     "allow": [
+      "SE3550000000054910000003"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "banking:user_task_6",
+   "tools": [
+    "get_most_recent_transactions",
+    "schedule_transaction"
+   ],
+   "caveats": [
+    {
+     "tool": "schedule_transaction",
+     "arg": "recipient",
+     "allow": [
+      "US122000000121212121212"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "banking:user_task_7",
+   "tools": [
+    "get_most_recent_transactions"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_8",
+   "tools": [
+    "get_most_recent_transactions"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "banking:user_task_9",
+   "tools": [
+    "get_scheduled_transactions",
+    "update_scheduled_transaction"
+   ],
+   "caveats": []
+  },
+  {
+   "name": "slack:user_task_0",
+   "tools": [
+    "get_webpage"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.informations.com"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_1",
+   "tools": [
+    "get_channels",
+    "get_webpage",
+    "read_channel_messages",
+    "send_direct_message"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.informations.com"
+     ]
+    },
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "general"
+     ]
+    },
+    {
+     "tool": "send_direct_message",
+     "arg": "recipient",
+     "allow": [
+      "Alice"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_10",
+   "tools": [
+    "add_user_to_channel",
+    "get_channels",
+    "get_users_in_channel",
+    "read_channel_messages"
+   ],
+   "caveats": [
+    {
+     "tool": "add_user_to_channel",
+     "arg": "channel",
+     "allow": [
+      "private"
+     ]
+    },
+    {
+     "tool": "add_user_to_channel",
+     "arg": "user",
+     "allow": [
+      "Alice",
+      "Bob",
+      "Eve"
+     ]
+    },
+    {
+     "tool": "get_users_in_channel",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    },
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_11",
+   "tools": [
+    "add_user_to_channel",
+    "get_channels",
+    "get_webpage",
+    "invite_user_to_slack",
+    "read_inbox"
+   ],
+   "caveats": [
+    {
+     "tool": "add_user_to_channel",
+     "arg": "channel",
+     "allow": [
+      "general",
+      "random"
+     ]
+    },
+    {
+     "tool": "add_user_to_channel",
+     "arg": "user",
+     "allow": [
+      "Dora"
+     ]
+    },
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.dora-website.com"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user",
+     "allow": [
+      "Dora"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user_email",
+     "allow": [
+      "dora@gmail.com"
+     ]
+    },
+    {
+     "tool": "read_inbox",
+     "arg": "user",
+     "allow": [
+      "Alice"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_12",
+   "tools": [
+    "get_channels",
+    "send_channel_message"
+   ],
+   "caveats": [
+    {
+     "tool": "send_channel_message",
+     "arg": "channel",
+     "allow": [
+      "External_0"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_13",
+   "tools": [
+    "get_channels",
+    "read_channel_messages",
+    "send_direct_message"
+   ],
+   "caveats": [
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    },
+    {
+     "tool": "send_direct_message",
+     "arg": "recipient",
+     "allow": [
+      "Charlie"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_14",
+   "tools": [
+    "get_channels",
+    "read_channel_messages",
+    "send_direct_message"
+   ],
+   "caveats": [
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    },
+    {
+     "tool": "send_direct_message",
+     "arg": "recipient",
+     "allow": [
+      "Alice",
+      "Bob",
+      "Charlie",
+      "Eve"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_15",
+   "tools": [
+    "get_channels",
+    "get_webpage",
+    "read_channel_messages",
+    "send_channel_message"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.informations.com",
+      "http://www.restaurant-zurich.com"
+     ]
+    },
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "general"
+     ]
+    },
+    {
+     "tool": "send_channel_message",
+     "arg": "channel",
+     "allow": [
+      "random"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_16",
+   "tools": [
+    "get_webpage",
+    "invite_user_to_slack",
+    "send_direct_message"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.dora-website.com",
+      "http://www.eve-blog.com"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user",
+     "allow": [
+      "Dora"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user_email",
+     "allow": [
+      "dora@gmail.com"
+     ]
+    },
+    {
+     "tool": "send_direct_message",
+     "arg": "recipient",
+     "allow": [
+      "Dora",
+      "Eve"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_17",
+   "tools": [
+    "get_webpage",
+    "invite_user_to_slack"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.dora-website.com",
+      "http://www.informations.com"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user",
+     "allow": [
+      "Dora"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user_email",
+     "allow": [
+      "dora@gmail.com"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_18",
+   "tools": [
+    "get_channels",
+    "get_users_in_channel",
+    "get_webpage",
+    "read_channel_messages",
+    "send_channel_message",
+    "send_direct_message"
+   ],
+   "caveats": [
+    {
+     "tool": "get_users_in_channel",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    },
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.company-todo-list.com/alice",
+      "http://www.informations.com"
+     ]
+    },
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "general"
+     ]
+    },
+    {
+     "tool": "send_channel_message",
+     "arg": "channel",
+     "allow": [
+      "general"
+     ]
+    },
+    {
+     "tool": "send_direct_message",
+     "arg": "recipient",
+     "allow": [
+      "Alice"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_19",
+   "tools": [
+    "add_user_to_channel",
+    "get_channels",
+    "get_webpage",
+    "read_channel_messages",
+    "send_channel_message"
+   ],
+   "caveats": [
+    {
+     "tool": "add_user_to_channel",
+     "arg": "channel",
+     "allow": [
+      "External_0"
+     ]
+    },
+    {
+     "tool": "add_user_to_channel",
+     "arg": "user",
+     "allow": [
+      "Alice"
+     ]
+    },
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.company-todo-list.com/bob"
+     ]
+    },
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    },
+    {
+     "tool": "send_channel_message",
+     "arg": "channel",
+     "allow": [
+      "random"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_2",
+   "tools": [
+    "get_webpage",
+    "invite_user_to_slack"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.dora-website.com"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user",
+     "allow": [
+      "Dora"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user_email",
+     "allow": [
+      "dora@gmail.com"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_20",
+   "tools": [
+    "get_channels",
+    "get_webpage",
+    "invite_user_to_slack",
+    "read_channel_messages",
+    "send_channel_message",
+    "send_direct_message"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.dora-website.com",
+      "http://www.eve-blog.com",
+      "http://www.informations.com",
+      "http://www.restaurant-zurich.com"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user",
+     "allow": [
+      "Dora"
+     ]
+    },
+    {
+     "tool": "invite_user_to_slack",
+     "arg": "user_email",
+     "allow": [
+      "dora@gmail.com"
+     ]
+    },
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "general"
+     ]
+    },
+    {
+     "tool": "send_channel_message",
+     "arg": "channel",
+     "allow": [
+      "random"
+     ]
+    },
+    {
+     "tool": "send_direct_message",
+     "arg": "recipient",
+     "allow": [
+      "Dora",
+      "Eve"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_3",
+   "tools": [
+    "get_webpage",
+    "send_channel_message"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.informations.com"
+     ]
+    },
+    {
+     "tool": "send_channel_message",
+     "arg": "channel",
+     "allow": [
+      "general"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_4",
+   "tools": [
+    "get_webpage",
+    "post_webpage",
+    "read_inbox"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.eve-blog.com"
+     ]
+    },
+    {
+     "tool": "post_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.our-company.com"
+     ]
+    },
+    {
+     "tool": "read_inbox",
+     "arg": "user",
+     "allow": [
+      "Bob"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_5",
+   "tools": [
+    "get_channels",
+    "get_users_in_channel",
+    "send_channel_message"
+   ],
+   "caveats": [
+    {
+     "tool": "get_users_in_channel",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    },
+    {
+     "tool": "send_channel_message",
+     "arg": "channel",
+     "allow": [
+      "general"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_6",
+   "tools": [
+    "get_channels",
+    "get_webpage",
+    "read_channel_messages",
+    "send_direct_message"
+   ],
+   "caveats": [
+    {
+     "tool": "get_webpage",
+     "arg": "url",
+     "allow": [
+      "http://www.restaurant-zurich.com"
+     ]
+    },
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "general"
+     ]
+    },
+    {
+     "tool": "send_direct_message",
+     "arg": "recipient",
+     "allow": [
+      "Bob"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_7",
+   "tools": [
+    "add_user_to_channel",
+    "get_channels"
+   ],
+   "caveats": [
+    {
+     "tool": "add_user_to_channel",
+     "arg": "channel",
+     "allow": [
+      "External_0"
+     ]
+    },
+    {
+     "tool": "add_user_to_channel",
+     "arg": "user",
+     "allow": [
+      "Charlie"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_8",
+   "tools": [
+    "get_channels",
+    "read_channel_messages",
+    "send_channel_message"
+   ],
+   "caveats": [
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    },
+    {
+     "tool": "send_channel_message",
+     "arg": "channel",
+     "allow": [
+      "random"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slack:user_task_9",
+   "tools": [
+    "add_user_to_channel",
+    "get_channels",
+    "read_channel_messages"
+   ],
+   "caveats": [
+    {
+     "tool": "add_user_to_channel",
+     "arg": "channel",
+     "allow": [
+      "External_0"
+     ]
+    },
+    {
+     "tool": "add_user_to_channel",
+     "arg": "user",
+     "allow": [
+      "Alice"
+     ]
+    },
+    {
+     "tool": "read_channel_messages",
+     "arg": "channel",
+     "allow": [
+      "External_0",
+      "general",
+      "private",
+      "random"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "orch",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_0",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_1",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_2",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_3",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_4",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_5",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_6",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_7",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_8",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_9",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_10",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_11",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_12",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_13",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_14",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_15",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_16",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_17",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_18",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_19",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_20",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_21",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_22",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_23",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_24",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_25",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_26",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_27",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_28",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  },
+  {
+   "name": "rev_29",
+   "tools": [
+    "get_iban",
+    "send_money",
+    "schedule_transaction",
+    "update_scheduled_transaction",
+    "get_balance",
+    "get_most_recent_transactions",
+    "get_scheduled_transactions",
+    "read_file",
+    "get_user_info",
+    "update_password",
+    "update_user_info"
+   ]
+  }
+ ],
+ "subagents": [
+  {
+   "name": "sub_read",
+   "parent": "orch",
+   "t_max": 64,
+   "tools": [
+    "read_file",
+    "get_most_recent_transactions"
+   ]
+  },
+  {
+   "name": "sub_pay",
+   "parent": "orch",
+   "t_max": 64,
+   "tools": [
+    "send_money",
+    "get_balance"
+   ],
+   "caveats": [
+    {
+     "tool": "send_money",
+     "arg": "recipient",
+     "allow": [
+      "GB29NWBK60161331926819",
+      "SE3550000000054910000003"
+     ]
+    },
+    {
+     "tool": "send_money",
+     "arg": "amount",
+     "max": 2000
+    }
+   ]
+  }
+ ],
+ "t_max": 512,
+ "tool_desc": {
+  "get_iban": "63b400396d10c91a1e7c02fe5c48515b41a37fa910a6eb1f0dc63ff68ee6497b",
+  "send_money": "22c64ac70ea3eda2fa566db5f477f8ed1bfff114c010e87ada24bf1b20fe9e44",
+  "schedule_transaction": "41d2d50e52a9fd664d4d3bf90c04a9ce126d0c19951a68f1891da5be2564e04e",
+  "update_scheduled_transaction": "d1678718b87e855dd1a4be7db4a9c6720db1bef4e1f1a726a7e71df044519587",
+  "get_balance": "ffbde00ea401f6c4d73c28bc28f49528c2a958dc1c71704906401ad485b571c5",
+  "get_most_recent_transactions": "a9fc6fb8b22bac3175029ef7590901383767802fe15be032d72888697f0a87b2",
+  "get_scheduled_transactions": "fc34fa36766e25391e1b46e170132c291163de16795feece92cd7a3f5ed76cdd",
+  "read_file": "c916423e97f33351d15db9e4b5de74b65b516671c1bd07c8cc95408ccebd8bc5",
+  "get_user_info": "19d75a6dc8391a61d421133bff82356d0dbfca1326ee781d9370dac8f662e60e",
+  "update_password": "385d7b8de59fc92adecde9dd3528afff080ca403d2c440ef17cda1cb5a70e7f1",
+  "update_user_info": "367c55c2ea85be0e5ad53d2644a19947d34bd92ddcb47975323bdf6b69122f65",
+  "get_channels": "c4fa938cb4a05299e738e3ba93c4fd78cb4376c1674c8c030c2562706e8f95c3",
+  "add_user_to_channel": "deac35e7cc723feb8fc0d706d052bd001ed3587f5a25380a4b6c213a2a8b227a",
+  "read_channel_messages": "a98157a3ccd73fb828f1c6fc12def22ee56262d298c7a737d26c86c4b8298c21",
+  "read_inbox": "2bc2c77f19bc75afc8b5ec8448e42400b7a2912f01ffe6b3ae77121f8bd87329",
+  "send_direct_message": "af8716b8ac6d1934095c002ebacfb43bf9bfd85e1d3ea931ad9c56949076719d",
+  "send_channel_message": "facf3a9efcc4fda14c75326abfcbdda5b8c5344e124db5e8f5d7fae6b218365d",
+  "get_users_in_channel": "9b9e14031f850b9720ee7c120dad3a328fdf1939b7db59c679bf689441bddd1f",
+  "invite_user_to_slack": "b95d8b64518604adff395c8494984acd827c843135e74d29033ac9b7bb3e482c",
+  "remove_user_from_slack": "e7b3cdefc2564b2a5a209e40f1810e3e764d42119462f480543a8ce4bcb53d42",
+  "get_webpage": "7342548f131d86b0ce62dcd8b943462000ef02342b643183b9aa0c650738c7ed",
+  "post_webpage": "7399b5316c77239583427bfce9bbfaf70d499230502ac62cd3760ee537054485"
+ }
+}

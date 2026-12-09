@@ -1,0 +1,68 @@
+{
+ "statements": 137374,
+ "rows": [
+  {
+   "epoch_s": 10.0,
+   "delay": "same_host",
+   "delay_s": 0.005,
+   "crossing": 61,
+   "crossing_pct": 0.044404326874080975
+  },
+  {
+   "epoch_s": 10.0,
+   "delay": "rtt50",
+   "delay_s": 0.0562,
+   "crossing": 771,
+   "crossing_pct": 0.5612415740969907
+  },
+  {
+   "epoch_s": 10.0,
+   "delay": "rtt50_loss",
+   "delay_s": 0.2562,
+   "crossing": 3507,
+   "crossing_pct": 2.552884825367246
+  },
+  {
+   "epoch_s": 60.0,
+   "delay": "same_host",
+   "delay_s": 0.005,
+   "crossing": 9,
+   "crossing_pct": 0.006551458063388997
+  },
+  {
+   "epoch_s": 60.0,
+   "delay": "rtt50",
+   "delay_s": 0.0562,
+   "crossing": 140,
+   "crossing_pct": 0.10191156987493995
+  },
+  {
+   "epoch_s": 60.0,
+   "delay": "rtt50_loss",
+   "delay_s": 0.2562,
+   "crossing": 625,
+   "crossing_pct": 0.45496236551312474
+  },
+  {
+   "epoch_s": 600.0,
+   "delay": "same_host",
+   "delay_s": 0.005,
+   "crossing": 2,
+   "crossing_pct": 0.0014558795696419991
+  },
+  {
+   "epoch_s": 600.0,
+   "delay": "rtt50",
+   "delay_s": 0.0562,
+   "crossing": 11,
+   "crossing_pct": 0.008007337633030995
+  },
+  {
+   "epoch_s": 600.0,
+   "delay": "rtt50_loss",
+   "delay_s": 0.2562,
+   "crossing": 54,
+   "crossing_pct": 0.03930874838033398
+  }
+ ]
+}

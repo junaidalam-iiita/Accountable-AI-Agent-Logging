@@ -1,0 +1,41 @@
+(* SANITY VARIANT: the log server's key is public (corrupt log server); blame must be reachable.
+   Fairness of Blame case 1: an honest log server is never blamed, even if
+   every agent and witness is corrupt (their keys are public) and the network
+   is the attacker. Same abstractions as wdal_order.pv. The honest log server
+   promises a position only for a record it appends, and its checkpoint for
+   the epoch commits to that record. The judge blames the log server when it
+   is given a promise and a checkpoint, both signed by the log server, that
+   name different leaves for the same epoch and position. *)
+
+type skey. type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+
+set preciseActions = true.
+free c: channel.
+const PRM, CKP: bitstring.
+
+event BlameLog(bitstring, bitstring).
+
+query t: bitstring, p: bitstring; event(BlameLog(t, p)).
+
+(* Honest log server: one fresh epoch per instance; the record it is sent
+   gets position p in that epoch; promise and checkpoint name the same leaf. *)
+let LogServer(skL: skey) =
+  new t: bitstring;
+  new p: bitstring;
+  in(c, leaf: bitstring);
+  out(c, sign((PRM, t, p, leaf), skL));
+  out(c, sign((CKP, t, p, leaf), skL)).
+
+let Judge(pkL: pkey) =
+  in(c, (sP: bitstring, sC: bitstring));
+  let (=PRM, t: bitstring, p: bitstring, l1: bitstring) = checksign(sP, pkL) in
+  let (=CKP, =t, =p, l2: bitstring) = checksign(sC, pkL) in
+  if l1 <> l2 then event BlameLog(t, p).
+
+process
+  new skL: skey;
+  out(c, (pk(skL), skL));
+  ( (!LogServer(skL)) | (!Judge(pk(skL))) )

@@ -1,0 +1,85 @@
+(* Fairness of Blame cases 4 (split view), 6 (double receipt) and 8 (caveat
+   breach). Same abstractions as wdal_blame.pv: perfect signatures, the
+   attacker controls the network and holds every key except that of the
+   party whose fairness is queried.
+
+   - An honest committee member cosigns at most one checkpoint per epoch.
+   - An honest executor signs exactly one receipt per statement it accepted
+     (assumption O5: receipts are stored before they are released, so a
+     restart returns the stored receipt).
+   - An honest executor accepts a request only if the request satisfies the
+     caveat of a delegation signed by the principal. A caveat is modeled as
+     the single admitted value; a request is admitted iff it equals it.
+     The acceptance covers the statement hash, which contains the hash of
+     the delegation (h_dlg in Eq. 4); without this binding the judge could
+     be shown a different delegation and case 8 would not be fair, which
+     ProVerif finds when the binding is removed.
+   - The judge implements case 4 (two cosignatures of one member on different
+     checkpoints of one epoch), case 6 (two receipts of one executor for one
+     statement with different results) and case 8 (an acceptance of a
+     request that the signed caveat does not admit, opened in a dispute).
+
+   Queries: the honest member, executor and executor are never blamed.
+   sanity_blame2.pv lets each party misbehave once; the events are then
+   reachable. *)
+
+type skey. type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+fun hsh(bitstring): bitstring.
+
+set preciseActions = true.
+free c: channel.
+const CKS, RCP, ACC, DLG: bitstring.
+
+event BlameMember(bitstring).
+event BlameDoubleReceipt(bitstring).
+event BlameCaveat(bitstring).
+
+query t: bitstring; event(BlameMember(t)).
+query h: bitstring; event(BlameDoubleReceipt(h)).
+query r: bitstring; event(BlameCaveat(r)).
+
+let Member(skM: skey) =
+  new t: bitstring;
+  in(c, cp: bitstring);
+  out(c, sign((CKS, t, cp), skM)).
+
+let ExecReceipt(skW: skey) =
+  new h: bitstring;
+  out(c, h);
+  in(c, res: bitstring);
+  out(c, sign((RCP, h, res), skW)).
+
+let ExecAccept(skW: skey, pkP: pkey) =
+  in(c, (dlg: bitstring, r: bitstring));
+  let (=DLG, v: bitstring) = checksign(dlg, pkP) in
+  if r = v then out(c, sign((ACC, hsh(r), hsh(dlg)), skW)).
+
+let JudgeMember(pkM: pkey) =
+  in(c, (s1: bitstring, s2: bitstring));
+  let (=CKS, t: bitstring, a: bitstring) = checksign(s1, pkM) in
+  let (=CKS, =t, b: bitstring) = checksign(s2, pkM) in
+  if a <> b then event BlameMember(t).
+
+let JudgeReceipt(pkW: pkey) =
+  in(c, (s1: bitstring, s2: bitstring));
+  let (=RCP, h: bitstring, x: bitstring) = checksign(s1, pkW) in
+  let (=RCP, =h, y: bitstring) = checksign(s2, pkW) in
+  if x <> y then event BlameDoubleReceipt(h).
+
+let JudgeCaveat(pkW: pkey, pkP: pkey) =
+  in(c, (acc: bitstring, r: bitstring, dlg: bitstring));
+  let (=ACC, hr: bitstring, hd: bitstring) = checksign(acc, pkW) in
+  if hr = hsh(r) && hd = hsh(dlg) then
+  let (=DLG, v: bitstring) = checksign(dlg, pkP) in
+  if r <> v then event BlameCaveat(r).
+
+process
+  new skM: skey; new skW: skey; new skP: skey;
+  out(c, (pk(skM), pk(skW), pk(skP)));
+  (* the principal signs any caveats; the attacker may also forge none *)
+  ( (!in(c, v: bitstring); out(c, sign((DLG, v), skP)))
+  | (!Member(skM)) | (!ExecReceipt(skW)) | (!ExecAccept(skW, pk(skP)))
+  | (!JudgeMember(pk(skM))) | (!JudgeReceipt(pk(skW))) | (!JudgeCaveat(pk(skW), pk(skP))) )

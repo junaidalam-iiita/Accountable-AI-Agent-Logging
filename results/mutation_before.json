@@ -1,0 +1,92 @@
+{
+ "mutants": [
+  {
+   "mutant": "audit: accept records of another epoch",
+   "status": "survived",
+   "failing_tests": []
+  },
+  {
+   "mutant": "audit: accept duplicate records",
+   "status": "killed",
+   "failing_tests": [
+    "duplicate_record_rejected"
+   ]
+  },
+  {
+   "mutant": "audit: accept receipt by another executor",
+   "status": "killed",
+   "failing_tests": [
+    "honest_log_server_rejects_bad_submissions"
+   ]
+  },
+  {
+   "mutant": "audit: accept a second receipt",
+   "status": "killed",
+   "failing_tests": [
+    "honest_log_server_rejects_bad_submissions"
+   ]
+  },
+  {
+   "mutant": "audit: no counter-reuse finding",
+   "status": "killed",
+   "failing_tests": [
+    "misbehaviour_is_recorded_and_reported"
+   ]
+  },
+  {
+   "mutant": "blame 1: no conviction when the log is too short",
+   "status": "killed",
+   "failing_tests": [
+    "fuzz_misbehaving_log_server_is_convicted_by_the_executor"
+   ]
+  },
+  {
+   "mutant": "blame 1: convict even if the leaf matches",
+   "status": "killed",
+   "failing_tests": [
+    "fuzz_honest_runs_accept_without_findings_or_blame"
+   ]
+  },
+  {
+   "mutant": "blame 1: skip the inclusion proof",
+   "status": "survived",
+   "failing_tests": []
+  },
+  {
+   "mutant": "blame 2: convict on identical checkpoints",
+   "status": "survived",
+   "failing_tests": []
+  },
+  {
+   "mutant": "blame 3: convict on one statement twice",
+   "status": "survived",
+   "failing_tests": []
+  },
+  {
+   "mutant": "blame 6: convict on one receipt twice",
+   "status": "killed",
+   "failing_tests": [
+    "double_receipt_blames_witness"
+   ]
+  },
+  {
+   "mutant": "blame 7: one statement short of the threshold",
+   "status": "killed",
+   "failing_tests": [
+    "missed_seal_blames_log_server"
+   ]
+  },
+  {
+   "mutant": "blame 9: accept timeouts not signed by members",
+   "status": "survived",
+   "failing_tests": []
+  },
+  {
+   "mutant": "blame 8: accept an unopened request",
+   "status": "survived",
+   "failing_tests": []
+  }
+ ],
+ "killed": 8,
+ "total": 14
+}

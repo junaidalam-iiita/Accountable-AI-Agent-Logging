@@ -1,0 +1,72 @@
+{
+  "T": 2048,
+  "act_total_s": 956.6170558770053,
+  "act_us": {
+    "median_us": 6616.8339463095235,
+    "p95_us": 9474.600625252278,
+    "p99_us": 10992.384092777851,
+    "q1_us": 6502.150306097343,
+    "q3_us": 6834.006615625001,
+    "runs": 137374
+  },
+  "actions": 137374,
+  "agents": 3560,
+  "audit_epoch_us": {
+    "median_us": 28207.5285,
+    "p95_us": 157360.39724999992,
+    "p99_us": 199443.48660999996,
+    "q1_us": 19124.1,
+    "q3_us": 54437.47025,
+    "runs": 1074
+  },
+  "audit_peak_epoch_us": 514628.93600000005,
+  "audit_total_s": 49.85336378099991,
+  "epoch_seconds": 60.0,
+  "epochs": 1074,
+  "findings": {},
+  "horizon_hours": 17.906014886432224,
+  "injection_success_actions": 28067,
+  "log_record_bytes": 39885114,
+  "order_inversions": 9564,
+  "parallel_steps": 9600,
+  "parties": 3679,
+  "records": 278308,
+  "records_per_busy_epoch": {
+    "median_us": 136.0,
+    "p95_us": 1074.8,
+    "p99_us": 1342.0,
+    "q1_us": 74.0,
+    "q3_us": 288.0,
+    "runs": 1073
+  },
+  "records_per_epoch": {
+    "median_us": 136.0,
+    "p95_us": 1074.6999999999998,
+    "p99_us": 1342.0,
+    "q1_us": 74.0,
+    "q3_us": 287.5,
+    "runs": 1074
+  },
+  "records_per_epoch_max": 4684.0,
+  "registration_s": 1727.414070364,
+  "seal_us": {
+    "median_us": 72427.556,
+    "p95_us": 183237.55254999988,
+    "p99_us": 219087.32497000002,
+    "q1_us": 62268.6965,
+    "q3_us": 98426.1965,
+    "runs": 1074
+  },
+  "signers_peak_epoch": 225.0,
+  "signers_per_epoch": {
+    "median_us": 21.0,
+    "p95_us": 80.34999999999991,
+    "p99_us": 92.0,
+    "q1_us": 12.0,
+    "q3_us": 42.0,
+    "runs": 1074
+  },
+  "tenants": 29,
+  "traces": 36679,
+  "witnesses": 82
+}

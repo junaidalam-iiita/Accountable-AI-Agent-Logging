@@ -1,0 +1,47 @@
+{
+ "harmful_calls": 7903,
+ "tools": {
+  "banking": 11,
+  "slack": 12,
+  "travel": 31,
+  "workspace": 28
+ },
+ "random": {
+  "0.25": {
+   "mean": 0.25356295077818547,
+   "p5": 0.10249272428191826,
+   "p95": 0.4739972162469948
+  },
+  "0.5": {
+   "mean": 0.5091755029735543,
+   "p5": 0.2992534480576996,
+   "p95": 0.7196001518410731
+  },
+  "0.75": {
+   "mean": 0.7401872706567126,
+   "p5": 0.5256231810704796,
+   "p95": 0.8995318233582184
+  },
+  "1.0": {
+   "mean": 1.0,
+   "p5": 1.0,
+   "p95": 1.0
+  }
+ },
+ "state": {
+  "witnessed_tools": 26,
+  "all_tools": 82,
+  "tool_share": 0.3170731707317073,
+  "coverage": 0.6570922434518537,
+  "uncovered_tools": [
+   "get_all_hotels_in_city",
+   "get_channels",
+   "get_hotels_prices",
+   "get_scheduled_transactions",
+   "get_user_information",
+   "get_webpage",
+   "read_channel_messages",
+   "search_emails"
+  ]
+ }
+}

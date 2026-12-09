@@ -1,0 +1,41 @@
+{
+ "monitoring": {
+  "drop": 57,
+  "reorder": 32,
+  "substitute": 0,
+  "trials": 120
+ },
+ "audit": {
+  "invalid": 120,
+  "substitute": 0,
+  "trials": 120
+ },
+ "equivocation": {
+  "equivocate": 120,
+  "trials": 120
+ },
+ "missed_seal": {
+  "stall": 119,
+  "trials": 119
+ },
+ "refusals": {
+  "gt_refused_unrecorded": 6375,
+  "gt_all": 7903,
+  "bytes_per_refusal": 316
+ },
+ "witness_edges": {
+  "traced_with": 6488,
+  "traced_without": 0,
+  "harmful": 7672,
+  "bytes_per_edge": 32
+ },
+ "pushed_revocation": {
+  "scenario": "S22",
+  "refused_after_push": true
+ },
+ "aggregation": {
+  "hcbls_log_us": 3318.0655,
+  "b4_log_us": 231.68150000000003,
+  "bytes_saved_per_action": 192
+ }
+}

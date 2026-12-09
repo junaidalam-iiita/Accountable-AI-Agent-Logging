@@ -1,0 +1,56 @@
+{
+ "system": "sello",
+ "actions": 1370,
+ "added_ms": {
+  "n": 1370,
+  "p50": 1.4744629997949232,
+  "p95": 1.9828610002150526,
+  "p99": 3.504243999486789,
+  "mean": 1.5925122474305202
+ },
+ "log_bytes_per_action": 1004.7729927007299,
+ "bench": {
+  "iterations": 500,
+  "warmup_iterations": 200,
+  "node": "v22.23.5",
+  "sizes": {
+   "receipt_body_cbor_bytes": 234,
+   "protected_header_bytes": 112,
+   "hpke_payload_bytes": 282,
+   "cose_sign1_envelope_bytes": 467,
+   "mock_log_proof_json_bytes": 253
+  },
+  "timings_ms": {
+   "create_receipt_avg": 0.904,
+   "verify_one_receipt_avg": 0.526,
+   "verify_batch_total": 242.482,
+   "verify_batch_per_receipt": 0.485
+  },
+  "distributions": {
+   "create_receipt": {
+    "count": 500,
+    "mean": 0.904,
+    "median": 0.796,
+    "p95": 1.6,
+    "p99": 2.231,
+    "stddev": 0.387
+   },
+   "verify_one_receipt": {
+    "count": 500,
+    "mean": 0.526,
+    "median": 0.453,
+    "p95": 1.126,
+    "p99": 1.598,
+    "stddev": 0.256
+   },
+   "verify_batch_total": {
+    "count": 1,
+    "value": 242.482
+   },
+   "verify_batch_per_receipt": {
+    "count": 1,
+    "value": 0.485
+   }
+  }
+ }
+}

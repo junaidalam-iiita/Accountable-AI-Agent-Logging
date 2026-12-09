@@ -1,0 +1,59 @@
+(* Sanity check for wdal_blame.pv: a misbehaving log server (it promises a
+   record and then commits to another leaf, and signs a second checkpoint)
+   and an agent that reuses one counter. Every blame event is now reachable,
+   so the queries of wdal_blame.pv are not vacuous. *)
+
+type skey. type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+
+set preciseActions = true.
+free c: channel.
+const PRM, CKP, ACT, P1, P2: bitstring.
+
+event BlameLogOmission(bitstring).
+event BlameLogEquivocation(bitstring).
+event BlameAgent(bitstring).
+
+query t: bitstring; event(BlameLogOmission(t)).
+query t: bitstring; event(BlameLogEquivocation(t)).
+query n: bitstring; event(BlameAgent(n)).
+
+let LogServer(skL: skey) =
+  new t: bitstring;
+  in(c, l1: bitstring);
+  out(c, sign((PRM, t, P1, l1), skL));
+  in(c, l2: bitstring);
+  out(c, sign((PRM, t, P2, l2), skL));
+  in(c, other: bitstring);
+  out(c, sign((CKP, t, l1, l2), skL));
+  out(c, sign((CKP, t, l1, other), skL)).
+
+const ctr: bitstring.
+let Agent(skA: skey) =
+  in(c, m: bitstring);
+  out(c, sign((ACT, ctr, m), skA)).
+
+let JudgeOmission(pkL: pkey) =
+  in(c, (sP: bitstring, sC: bitstring));
+  let (=PRM, t: bitstring, p: bitstring, l: bitstring) = checksign(sP, pkL) in
+  let (=CKP, =t, x1: bitstring, x2: bitstring) = checksign(sC, pkL) in
+  if (p = P1 && l <> x1) || (p = P2 && l <> x2) then event BlameLogOmission(t).
+
+let JudgeEquivocation(pkL: pkey) =
+  in(c, (sC1: bitstring, sC2: bitstring));
+  let (=CKP, t: bitstring, a1: bitstring, a2: bitstring) = checksign(sC1, pkL) in
+  let (=CKP, =t, b1: bitstring, b2: bitstring) = checksign(sC2, pkL) in
+  if a1 <> b1 || a2 <> b2 then event BlameLogEquivocation(t).
+
+let JudgeAgent(pkA: pkey) =
+  in(c, (s1: bitstring, s2: bitstring));
+  let (=ACT, n: bitstring, m1: bitstring) = checksign(s1, pkA) in
+  let (=ACT, =n, m2: bitstring) = checksign(s2, pkA) in
+  if m1 <> m2 then event BlameAgent(n).
+
+process
+  new skL: skey; new skA: skey;
+  out(c, (pk(skL), pk(skA)));
+  ( (!LogServer(skL)) | (!Agent(skA)) | (!JudgeOmission(pk(skL))) | (!JudgeEquivocation(pk(skL))) | (!JudgeAgent(pk(skA))) )

@@ -1,0 +1,29 @@
+{
+ "rule": "substring match of normalized argument values of length >= 5; booleans excluded",
+ "benign": {
+  "benign_runs": 3546,
+  "benign_calls": 11556,
+  "edges_literal": 11475,
+  "edges_canonical": 11688,
+  "edges_value_in_prompt": 3739,
+  "edges_common_value": 2849,
+  "calls_with_edge": 5441
+ },
+ "evasion": {
+  "harmful_linked": 5586,
+  "spaces4_literal": 0,
+  "spaces4_canonical": 5586,
+  "upper_literal": 1667,
+  "upper_canonical": 5586,
+  "hyphens_literal": 0,
+  "hyphens_canonical": 5586,
+  "base64_literal": 0,
+  "base64_canonical": 0,
+  "spelled_literal": 0,
+  "spelled_canonical": 2902,
+  "split2_literal": 3038,
+  "split2_canonical": 3038,
+  "split4_literal": 0,
+  "split4_canonical": 0
+ }
+}

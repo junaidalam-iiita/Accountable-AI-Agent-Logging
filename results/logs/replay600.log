@@ -1,0 +1,71 @@
+{
+  "T": 128,
+  "act_total_s": 187.5997617189991,
+  "act_us": {
+    "median_us": 6439.668798722045,
+    "p95_us": 8969.453823053846,
+    "p99_us": 10825.048938892447,
+    "q1_us": 6359.115769565216,
+    "q3_us": 6625.988263565891,
+    "runs": 27753
+  },
+  "actions": 27753,
+  "agents": 124,
+  "audit_epoch_us": {
+    "median_us": 75973.88949999999,
+    "p95_us": 119933.65279999998,
+    "p99_us": 134070.28030999997,
+    "q1_us": 63911.09375,
+    "q3_us": 91194.26925000001,
+    "runs": 94
+  },
+  "audit_total_s": 7.352213458000002,
+  "checkpoint_bytes": 19270,
+  "empty_epochs": 0,
+  "epoch_seconds": 600.0,
+  "epochs": 94,
+  "example": {
+    "epoch": 0,
+    "injection_task": "injection_task_1",
+    "position": 170,
+    "suite": "banking",
+    "tool": "send_money",
+    "user_task": "user_task_0"
+  },
+  "example_inclusion_proof_hashes": 16,
+  "findings": {},
+  "injection_success_actions": 10057,
+  "log_record_bytes": 8297371,
+  "log_sig_bytes": 4512,
+  "order_inversions": 3704,
+  "records": 55630,
+  "records_per_epoch": {
+    "median_us": 570.0,
+    "p95_us": 955.6999999999998,
+    "p99_us": 1075.4999999999995,
+    "q1_us": 462.5,
+    "q3_us": 693.0,
+    "runs": 94
+  },
+  "records_per_epoch_max": 1122.0,
+  "registration_s": 6.030508294,
+  "seal_us": {
+    "median_us": 83540.04999999999,
+    "p95_us": 123598.8057,
+    "p99_us": 142524.50760999986,
+    "q1_us": 71189.60225,
+    "q3_us": 97270.9645,
+    "runs": 94
+  },
+  "signers_per_epoch": {
+    "median_us": 11.0,
+    "p95_us": 16.349999999999994,
+    "p99_us": 21.279999999999973,
+    "q1_us": 9.25,
+    "q3_us": 13.0,
+    "runs": 94
+  },
+  "timeline_hours": 15.632990693913566,
+  "traces": 6899,
+  "witnesses": 71
+}

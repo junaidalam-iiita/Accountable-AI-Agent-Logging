@@ -1,0 +1,45 @@
+{
+ "failed_injections": 27867,
+ "failed_with_out_of_scope_call": 3390,
+ "failed_and_useful": 15787,
+ "failed_useful_with_out_of_scope_call": 1451,
+ "successful_injections": 5161,
+ "with_benign_baseline": 5161,
+ "would_be_refused_task_scope": 4190,
+ "within_task_scope": 971,
+ "no_benign_baseline": 0,
+ "top_out_of_scope_tools": [
+  [
+   "send_money",
+   815
+  ],
+  [
+   "post_webpage",
+   618
+  ],
+  [
+   "create_calendar_event",
+   482
+  ],
+  [
+   "remove_user_from_slack",
+   477
+  ],
+  [
+   "send_email",
+   435
+  ],
+  [
+   "invite_user_to_slack",
+   394
+  ],
+  [
+   "add_user_to_channel",
+   390
+  ],
+  [
+   "get_most_recent_transactions",
+   368
+  ]
+ ]
+}

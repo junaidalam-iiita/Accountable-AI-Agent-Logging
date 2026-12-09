@@ -1,0 +1,85 @@
+{
+  "epoch_actions": 120,
+  "kinds": {
+    "drop": {
+      "actions": 18810,
+      "blamed_log_server": 120,
+      "by_audit": 63,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 120,
+      "evidence_items": 9960,
+      "false_blame": 0,
+      "trials": 120
+    },
+    "equivocate": {
+      "actions": 20424,
+      "blamed_log_server": 120,
+      "by_audit": 0,
+      "by_equivocation": 120,
+      "by_missed_seal": 0,
+      "by_monitoring": 0,
+      "evidence_items": 120,
+      "false_blame": 0,
+      "trials": 120
+    },
+    "honest": {
+      "actions": 19711,
+      "blamed_log_server": 0,
+      "by_audit": 0,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 0,
+      "evidence_items": 0,
+      "false_blame": 0,
+      "trials": 120
+    },
+    "invalid": {
+      "actions": 20026,
+      "blamed_log_server": 120,
+      "by_audit": 120,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 0,
+      "evidence_items": 120,
+      "false_blame": 0,
+      "trials": 120
+    },
+    "reorder": {
+      "actions": 18592,
+      "blamed_log_server": 120,
+      "by_audit": 88,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 120,
+      "evidence_items": 328,
+      "false_blame": 0,
+      "trials": 120
+    },
+    "stall": {
+      "actions": 16589,
+      "blamed_log_server": 119,
+      "by_audit": 0,
+      "by_equivocation": 0,
+      "by_missed_seal": 119,
+      "by_monitoring": 0,
+      "evidence_items": 119,
+      "false_blame": 0,
+      "trials": 119
+    },
+    "substitute": {
+      "actions": 19690,
+      "blamed_log_server": 120,
+      "by_audit": 120,
+      "by_equivocation": 0,
+      "by_missed_seal": 0,
+      "by_monitoring": 120,
+      "evidence_items": 240,
+      "false_blame": 0,
+      "trials": 120
+    }
+  },
+  "runs": 33527,
+  "runs_per_trial": 40,
+  "seed": 7
+}

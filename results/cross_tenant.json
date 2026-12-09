@@ -1,0 +1,40 @@
+{
+ "tenants": 29,
+ "records": 274748,
+ "record_bytes": 143.3128548227144,
+ "epoch_other_median": 0.9534248214784378,
+ "epoch_other_q": [
+  0.9376651455919699,
+  0.9534248214784378,
+  0.9718165654417301
+ ],
+ "epoch_other_min": 0.794410039113429,
+ "epoch_other_max": 0.9870868899102648,
+ "view_other_median": 0.9798287885626101,
+ "view_other_min": 0.797974871518628,
+ "tenant_view_ratio_median": 0.26803549592477033,
+ "tenant_view_ratio_q": [
+  0.2540796736724674,
+  0.26803549592477033,
+  0.2797622180494074
+ ],
+ "shared_epochs_mib_median": 20.98544023599516,
+ "tenant_view_mib_median": 5.623010077305797,
+ "leak_pairs": 812,
+ "leak_corr_median": 0.512825303885259,
+ "leak_corr_q": [
+  0.218169614425023,
+  0.512825303885259,
+  0.8083348112115682
+ ],
+ "leak_corr_max": 0.9271699012115813,
+ "leak_corr_pow2_median": 0.4686436691472137,
+ "leak_corr_pow2_max": 0.9137674467731376,
+ "epochs_busy": 1073,
+ "epochs_span": 1074,
+ "epoch_records_max": 1492,
+ "pad_fixed_busy_overhead": 5.826852242782477,
+ "pad_fixed_span_overhead": 5.832282673577241,
+ "pad_pow2_overhead": 1.505335798622738,
+ "pad_tenants_aggregates": 31117
+}

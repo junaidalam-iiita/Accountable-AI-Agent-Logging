@@ -1,0 +1,60 @@
+{
+  "cores": 2,
+  "rows": [
+    {
+      "actions": 3000,
+      "actions_per_s": 238.1527056283748,
+      "batch": false,
+      "records": 6000,
+      "seconds": 12.596959552,
+      "threads": 1,
+      "window": 16
+    },
+    {
+      "actions": 3000,
+      "actions_per_s": 432.36608887097225,
+      "batch": false,
+      "records": 6000,
+      "seconds": 6.938564511,
+      "threads": 2,
+      "window": 16
+    },
+    {
+      "actions": 3000,
+      "actions_per_s": 491.8331597299446,
+      "batch": true,
+      "records": 6000,
+      "seconds": 6.099629398,
+      "threads": 1,
+      "window": 16
+    },
+    {
+      "actions": 3000,
+      "actions_per_s": 538.081310491694,
+      "batch": true,
+      "records": 6000,
+      "seconds": 5.575365547,
+      "threads": 1,
+      "window": 64
+    },
+    {
+      "actions": 3000,
+      "actions_per_s": 941.4362854422805,
+      "batch": true,
+      "records": 6000,
+      "seconds": 3.186620323,
+      "threads": 2,
+      "window": 16
+    },
+    {
+      "actions": 3000,
+      "actions_per_s": 1033.465340146337,
+      "batch": true,
+      "records": 6000,
+      "seconds": 2.902854971,
+      "threads": 2,
+      "window": 64
+    }
+  ],
+  "signers": 96
+}

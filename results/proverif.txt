@@ -1,0 +1,28 @@
+== wdal_order.pv
+RESULT event(Execute(t_3,p_3,s_1)) ==> event(PromiseVerified(t_3,p_3,s_1)) is true.
+RESULT event(AcceptedView(t_3,p_3,x_2)) && event(WitnessChecked(t_3,p_3,y)) ==> x_2 = y is true.
+RESULT event(AcceptedView(t_3,p_3,x_2)) ==> event(Cosigned(t_3,p_3,x_2)) is true.
+== wdal_fair.pv
+RESULT not event(BlameLog(t_2,p_2)) is true.
+== wdal_blame.pv
+RESULT not event(BlameLogOmission(t_3)) is true.
+RESULT not event(BlameLogEquivocation(t_3)) is true.
+RESULT not event(BlameAgent(n_1)) is true.
+== wdal_blame2.pv
+RESULT not event(BlameMember(t_2)) is true.
+RESULT not event(BlameDoubleReceipt(h_2)) is true.
+RESULT not event(BlameCaveat(r_2)) is true.
+== sanity_post_execution.pv
+RESULT event(Execute(t_3,p_3,s_1)) ==> event(PromiseVerified(t_3,p_3,s_1)) is false.
+RESULT event(AcceptedView(t_3,p_3,x_2)) && event(WitnessChecked(t_3,p_3,y)) ==> x_2 = y is true.
+RESULT event(AcceptedView(t_3,p_3,x_2)) ==> event(Cosigned(t_3,p_3,x_2)) is true.
+== sanity_corrupt_log.pv
+RESULT not event(BlameLog(t_2,p_2)) is false.
+== sanity_blame.pv
+RESULT not event(BlameLogOmission(t_3)) is false.
+RESULT not event(BlameLogEquivocation(t_3)) is false.
+RESULT not event(BlameAgent(n_1)) is false.
+== sanity_blame2.pv
+RESULT not event(BlameMember(t_2)) is false.
+RESULT not event(BlameDoubleReceipt(h_2)) is false.
+RESULT not event(BlameCaveat(r_2)) is false.

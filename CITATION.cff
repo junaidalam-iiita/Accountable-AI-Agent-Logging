@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Accountable-AI-Agent-Logging"
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Alam
+    given-names: Junaid
+    affiliation: "SRM University AP, Andhra Pradesh, India"
+  - family-names: Maity
+    given-names: Soumyadev
+    affiliation: "Indian Institute of Information Technology Allahabad, India"
+preferred-citation:
+  type: article
+  title: "Accountable Logging of AI Agent Actions via Counterparty-Held Log Promises"
+  authors:
+    - family-names: Alam
+      given-names: Junaid
+    - family-names: Maity
+      given-names: Soumyadev
+  journal: "IEEE Transactions on Dependable and Secure Computing"
+  status: submitted
+  year: 2027
