@@ -20,6 +20,9 @@ Artifact of the paper **"Accountable Logging of AI Agent Actions via Counterpart
   - 🌐 [Run the MCP Gateway Experiments](#-run-the-mcp-gateway-experiments)
   - 🔁 [Reproduce All Results of the Paper](#-reproduce-all-results-of-the-paper)
 - 📊 [Where Each Result of the Paper Comes From](#-where-each-result-of-the-paper-comes-from)
+- 📌 [Release Corresponding to the Paper](#-release-corresponding-to-the-paper)
+- 🧾 [Reproducibility Environment](#-reproducibility-environment)
+- ⚠️ [Differences Between the Prototype and the Paper](#️-differences-between-the-prototype-and-the-paper)
 - 🔮 [Possible Future Extensions of this Work](#-possible-future-extensions-of-this-work)
 - 📚 [References](#-references)
 - 📜 [License](#-license)
@@ -82,7 +85,7 @@ The guarantee is **accountability**, not availability or prevention: a corrupt l
 | 4 | Split view | Two cosigned checkpoints of the same epoch | Committee members that signed both |
 | 5 | Invalid record | A log prefix that matches signed checkpoints but fails a hard audit check | Log server |
 | 6 | Double receipt | Two different receipts by one executor for one statement | Executor |
-| 7 | Missed seal | A promise for epoch *t* and missed-seal statements from *k* members | Log server |
+| 7 | Missed seal | A promise for epoch *t* and missed-seal statements from *k* members, each signed because the member held no checkpoint of *t* with *k* cosignatures by the end of epoch *t*+1 | Log server |
 | 8 | Caveat breach | An executor's acceptance of arguments that the delegation's caveats forbid | Executor |
 | 9 | Censorship | Timeout statements from *k* members that relayed one statement | Log server |
 
@@ -103,7 +106,7 @@ Cases 7 and 9 rely on a delay bound $\Delta$; under it, an honest log server is 
 - **Testing beyond scripted attacks**: 60 tests, randomized adversarial tests and a mutation check
 - All **raw measurements** behind the paper, with the recorded environment
 
-Out of scope: multi-host deployment, a real Rekor or Tessera instance as a baseline, and the replicated sequencer, which the paper describes but this prototype does not implement.
+Out of scope: multi-host deployment, a real Rekor or Tessera instance as a baseline, and the replicated sequencer, which the paper describes but this prototype does not implement. Some protocol rules of the paper are simulated rather than enforced by the roles' own code; see [Differences Between the Prototype and the Paper](#️-differences-between-the-prototype-and-the-paper).
 
 ## 🏷️ Names Used in the Code
 
@@ -344,7 +347,7 @@ sh gateway/run_relay.sh      <agentdojo repo>
 | Cost per operation and per role | `src/bin/micro.rs` | `results/micro.json` |
 | Auditor cost and storage at scale | `src/bin/scaling.rs`, `sealcost.rs` | `results/scaling.json`, `results/sealcost.json` |
 | Replay of the AgentDojo corpus | `src/bin/replay.rs`, `replay_all.rs` | `results/replay_*.json` |
-| Gateway cost against baselines (our protocol adds 0.67 ms per call over a Rekor-v1-style gateway on the same signatures) | `gateway/run_gateway.sh`, `gateway/run_gateway_ed.sh`, `scripts/significance_ed.py` | `results/gateway/`, `results/gateway_ed/`, `results/significance_ed.json` |
+| Gateway cost against baselines (over a Rekor-v1-style gateway, the default HC-BLS scheme adds 3.89 ms per call on one host and 4.18 ms across a 50 ms link; the Ed25519 variant adds 0.67 ms on the same signatures) | `gateway/run_gateway.sh`, `gateway/run_gateway_ed.sh`, `scripts/significance_ed.py` | `results/gateway/`, `results/gateway_ed/`, `results/significance_ed.json` |
 | Tracekit and Sello | `gateway/ext_baselines.py` | `results/ext_tracekit.json`, `results/ext_sello.json` |
 | Attacks and the evidence they leave | `src/bin/attacks.rs`, `advlog.rs` | `results/attacks.json`, `results/advlog*.json` |
 | Censorship and the committee relay | `gateway/run_relay.sh` | `results/relay/` |
@@ -358,6 +361,64 @@ sh gateway/run_relay.sh      <agentdojo repo>
 | Randomized and mutation testing | `tests/fuzz.rs`, `scripts/mutation_check.py` | `results/fuzz.txt`, `results/mutation.json` |
 | ProVerif | `proverif/run.sh` | `results/proverif.txt` |
 
+## 📌 Release Corresponding to the Paper
+
+[🔝 Back to Top](#accountable-ai-agent-logging)
+
+The tag **`v1.0-tdsc`** marks the exact state of this repository that corresponds to the manuscript submitted to IEEE Transactions on Dependable and Secure Computing. All numbers in the paper and its supplement were produced by this code and are stored in `results/`.
+
+```
+git clone https://github.com/junaidalam-iiita/Accountable-AI-Agent-Logging.git
+cd Accountable-AI-Agent-Logging
+git checkout v1.0-tdsc
+```
+
+Later commits may fix or extend the prototype; they do not change the results of the submitted version. [CHANGELOG.md](./CHANGELOG.md) lists what each release contains.
+
+## 🧾 Reproducibility Environment
+
+[🔝 Back to Top](#accountable-ai-agent-logging)
+
+The numbers in `results/` were produced on the machine recorded in `results/env/environment.txt`:
+
+| Item | Value |
+|---|---|
+| Hardware | 2 vCPUs, Intel Xeon @ 2.10 GHz (one thread per core, ADX present), 8 GB RAM, virtual machine |
+| Operating system | Linux 6.18 |
+| Compiler | `rustc 1.97.0`, `cargo 1.97.0`, release profile (`cargo build --release --locked`) |
+| Rust crates (from `Cargo.lock`) | `blst 0.3.17`, `ed25519-dalek 2.2.0`, `ml-dsa 0.1.2`, `sha2 0.10.9`, `rand 0.8.8`, `serde_json 1.0.154` |
+| Python | Python 3 with `mcp==1.30.0`, `scipy==1.18.1`, `httpx==0.29.0`, `uvicorn==0.54.0`, `starlette==1.7.0`, `pydantic==2.13.5` |
+| Workloads | AgentDojo at commit `089ed468cf3ed0322acc66b0211f26d9d90dbf60` |
+| Symbolic proofs | ProVerif 2.05 (OCaml 4.14.2 through opam) |
+| CPU pinning | single-core experiments on CPU 0 (`taskset -c 0`); throughput and network experiments on CPUs 0 and 1 |
+
+Configuration used by the experiments unless a script states otherwise:
+
+| Parameter | Value |
+|---|---|
+| Committee | $N = 7$ members, threshold $k = 5$ |
+| Epoch length | 60 s (the replay also uses 10 s and 600 s) |
+| Signature scheme | HC-BLS on BLS12-381; Ed25519 and ML-DSA-44 variants where named |
+| Emulated wide-area link | 50 ms round trip, uniform jitter of ±5 ms, 1 % loss with 200 ms retransmission |
+| Delay bound for the relay | $\Delta = 250$ ms in the gateway; the delay-bound sweep varies it |
+
+The `Dockerfile` pins the same toolchain and package versions. It was not built on the machine that produced the numbers, which had no Docker daemon, so timings from the image may differ.
+
+## ⚠️ Differences Between the Prototype and the Paper
+
+[🔝 Back to Top](#accountable-ai-agent-logging)
+
+The prototype implements every role and every Blame case, but some rules that the paper's proofs rely on are simulated by the test drivers rather than enforced by the roles' own code. The tests therefore show that Blame convicts correctly on the evidence these rules produce, not that the roles take the right decisions themselves. The supplement of the paper states the same list.
+
+- **Committee members.** `Committee::cosign` takes the previous checkpoint from the log server and does not keep a once-per-epoch record or verify the log server's signature itself. `missed_seal` signs on request, and the tests call it directly. The paper's rule is that an honest member signs a missed-seal statement when it holds no checkpoint with *k* cosignatures by the deadline, even if it cosigned one; the code follows the earlier rule (no checkpoint received), and the selective-delivery attack that motivated the change is not among the tests.
+- **Grace window.** The log server's hard check requires the current epoch; the grace window for records signed just before an epoch boundary, and the late logging of receipts, are not implemented. `scripts/epoch_boundary.py` only measures how many records would need it.
+- **Threshold executors.** One party checks the promise on behalf of all co-executors; separate release of execution-authorization shares is not implemented.
+- **Key records in Blame.** `blame.rs` looks up keys with `pub_at`, which accepts any published chain for an identifier. The paper requires that evidence carry the key records that admit a key outside the directory, with inclusion proofs, and that Blame verify them (`key_for` in `audit.rs` does this check for the audit, but Blame does not use it yet).
+- **Durable execution state.** The fault harness crashes executors after they stored a receipt and agents before they recorded completion, and restarts them from their stored state. The full state machine of the supplement (states from RECEIVED to COMMITTED, recovery with idempotency keys) is not implemented, and crashes during the external call are not tested.
+- **Scheme identifiers.** Records do not carry an algorithm identifier, so migration between signature schemes is described in the paper but not implemented.
+
+These are prototype limitations; they do not change the measured costs, and fixing them is listed under future extensions below.
+
 ## 🔮 Possible Future Extensions of this Work
 
 [🔝 Back to Top](#accountable-ai-agent-logging)
@@ -368,6 +429,8 @@ sh gateway/run_relay.sh      <agentdojo repo>
 - Extending the ProVerif models to the delay-dependent Blame cases 7 and 9
 - Running executors inside trusted execution environments, so that local actions and internal tools can be covered without a separate host
 - A tighter security reduction for the forward-secure aggregate signature
+- Enforcing in code the rules that the prototype currently simulates (members' once-per-epoch and missed-seal rules, the grace window, key records in Blame, the executor's durable state machine)
+- Crash injection at every transition of the executor's state machine, executor-bypass tests in a real deployment, and the privacy attacks listed in the supplement
 
 ## 📚 References
 

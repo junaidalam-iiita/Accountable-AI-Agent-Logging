@@ -3,6 +3,9 @@ message: "If you use this code, please cite the paper below."
 title: "Accountable-AI-Agent-Logging"
 type: software
 license: Apache-2.0
+version: "1.0-tdsc"
+date-released: "2026-12-24"
+repository-code: "https://github.com/junaidalam-iiita/Accountable-AI-Agent-Logging"
 authors:
   - family-names: Alam
     given-names: Junaid
