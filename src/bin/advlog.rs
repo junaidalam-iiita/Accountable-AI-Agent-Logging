@@ -303,7 +303,7 @@ fn trial<R: Rng>(
     }
     if let Some(t) = stalled {
         d.advance_committee();
-        let stmts: Vec<_> = (0..d.committee.members.len()).map(|i| d.missed_seal(i, t)).collect();
+        let stmts: Vec<_> = (0..d.committee.members.len()).filter_map(|i| d.missed_seal(i, t)).collect();
         let held = ids.witnesses.iter().flat_map(|w| d.evidence.get(w).into_iter().flatten()).map(|e| &e.p_stmt).find(|p| p.epoch == t).cloned();
         if let Some(pr) = held {
             ev.push(("missed seal", Evidence::MissedSeal { promise: pr, stmts }));

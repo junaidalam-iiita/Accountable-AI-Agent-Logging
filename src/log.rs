@@ -1,6 +1,8 @@
 //! Log server and checkpoint committee.
 
-use crate::audit::{apply_record, check_record_hard, findings, result_findings, sweep_unreceipted, verify_submission, AuditError, AuditState, Directory};
+use crate::audit::{apply_record, check_record_hard, findings, result_findings, sweep_unreceipted, verify_cosig, verify_one, verify_submission, AuditError, AuditState, Directory};
+use crate::keys::PartyPub;
+use std::collections::HashSet;
 use crate::keys::KeyChain;
 use crate::merkle::{consistency_proof, verify_consistency, Frontier};
 use crate::proto::{Checkpoint, Promise, Record, SignedCheckpoint};
@@ -266,17 +268,76 @@ pub struct Committee {
     /// signature on it and the member's own signature. Members serve this
     /// to auditors (checkpoint distribution).
     pub last: Vec<Option<(Checkpoint, Signature, Signature)>>,
+    /// The log server's public key chain, against which each member checks
+    /// the log server's signature before it cosigns (set by the deployment).
+    pub log_pub: Option<PartyPub>,
+    /// Per member: epochs for which it holds a checkpoint with at least k
+    /// valid cosignatures (delivered by the log server after sealing).
+    pub sealed_seen: Vec<HashSet<u32>>,
+    /// Per member: epochs on which it signed a missed-seal statement. A
+    /// member never cosigns such an epoch afterwards.
+    pub msd_signed: Vec<HashSet<u32>>,
 }
 
 impl Committee {
     pub fn new(members: Vec<KeyChain>) -> Self {
         let n = members.len();
-        Committee { members, last: vec![None; n] }
+        Committee { members, last: vec![None; n], log_pub: None, sealed_seen: vec![HashSet::new(); n], msd_signed: vec![HashSet::new(); n] }
+    }
+
+    /// Whether member `i` follows its own rules in cosigning `cp`: it has not
+    /// cosigned this or a later epoch, has not signed a missed-seal statement
+    /// on it, the checkpoint extends the last checkpoint the member itself
+    /// cosigned, and the log server's signature verifies.
+    fn may_cosign(&self, i: usize, cp: &Checkpoint, log_sig: &Signature, prev: Option<&Checkpoint>) -> bool {
+        if self.msd_signed[i].contains(&cp.epoch) {
+            return false;
+        }
+        if let Some((own, _, _)) = &self.last[i] {
+            if own.epoch >= cp.epoch {
+                return false; // once per epoch
+            }
+            if let Some(p) = prev {
+                if p.epoch == own.epoch && p != own {
+                    return false; // the chain does not extend what this member cosigned
+                }
+            }
+        }
+        match &self.log_pub {
+            Some(lp) => lp.covers(cp.epoch) && verify_one(&lp.epk(cp.epoch), &crate::aug_msg(tag::LCP, &lp.rt, cp.epoch, &cp.ser()), log_sig),
+            None => true,
+        }
+    }
+
+    /// The log server delivers a sealed checkpoint to members `to`. A member
+    /// records the epoch as sealed only if the cosignature reaches the
+    /// threshold and verifies.
+    pub fn deliver(&mut self, scp: &SignedCheckpoint, to: &[usize], dir: &Directory) {
+        if verify_cosig(dir, scp).is_ok() {
+            for &i in to {
+                self.sealed_seen[i].insert(scp.cp.epoch);
+            }
+        }
+    }
+
+    /// Missed-seal rule of member `i` for epoch `t`: once its key has moved
+    /// past epoch t (the deadline in this simulation), a member that holds
+    /// no checkpoint of t with k valid cosignatures signs a missed-seal
+    /// statement, even if it cosigned a checkpoint of t itself, and from then
+    /// on never cosigns t. Returns the signing epoch and signature.
+    pub fn missed_seal(&mut self, i: usize, t: u32) -> Option<(u32, Signature)> {
+        let k = &self.members[i];
+        if k.epoch <= t || self.sealed_seen[i].contains(&t) {
+            return None;
+        }
+        self.msd_signed[i].insert(t);
+        Some((k.epoch, k.sign(tag::MSD, &crate::blame::missed_seal_body(t))))
     }
 }
 
 impl Committee {
-    /// Members in `signers` check consistency and cosign; others abstain.
+    /// Members in `signers` cosign if their own rules allow it (see
+    /// `may_cosign`); the others abstain.
     pub fn cosign(
         &mut self,
         cp: &Checkpoint,
@@ -295,6 +356,9 @@ impl Committee {
         let mut bitmap = vec![false; self.members.len()];
         let mut agg: Option<AggregateSignature> = None;
         for &i in signers {
+            if !self.may_cosign(i, cp, log_sig, prev) {
+                continue;
+            }
             let s = self.members[i].sign(tag::CKP, &cp.ser());
             self.last[i] = Some((cp.clone(), log_sig.clone(), s.clone()));
             bitmap[i] = true;

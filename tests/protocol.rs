@@ -1,5 +1,5 @@
 use wdal::audit::{verify_epoch, AuditError, AuditState, Finding};
-use wdal::blame::{blame, Culprit, Evidence};
+use wdal::blame::{blame, blame_with_keys, Culprit, Evidence, KeyProof};
 use wdal::keys::sign_with;
 use wdal::merkle::inclusion_proof;
 use wdal::proto::{scope_from, Rcpt, Record, Stmt};
@@ -894,10 +894,12 @@ fn missed_seal_blames_log_server() {
     let (mut d, ids) = setup();
     let (_, p) = d.act(ids.agents[0], ids.witnesses[0], 0, b"pay", b"ok", vec![]).unwrap();
     let t = p.epoch;
+    // before the deadline the honest rule does not let a member sign
+    assert!(d.missed_seal(0, t).is_none());
     // the log server promised a position in epoch t and then never seals t;
     // at the deadline the members' keys have moved to the next epoch
     d.advance_committee();
-    let stmts: Vec<_> = (0..3).map(|i| d.missed_seal(i, t)).collect();
+    let stmts: Vec<_> = (0..3).map(|i| d.missed_seal(i, t).expect("honest member signs")).collect();
     let ev = Evidence::MissedSeal { promise: p.clone(), stmts: stmts.clone() };
     assert_eq!(blame(&d.dir, &ev), vec![Culprit::LogServer]);
     // fewer than k statements blame nobody
@@ -906,11 +908,88 @@ fn missed_seal_blames_log_server() {
     // the same member twice counts once
     let ev = Evidence::MissedSeal { promise: p.clone(), stmts: vec![stmts[0].clone(), stmts[0].clone(), stmts[1].clone()] };
     assert!(blame(&d.dir, &ev).is_empty());
-    // a statement signed during epoch t itself is not accepted
+    // statements that corrupt members sign during epoch t itself are rejected
     let (mut d2, ids2) = setup();
     let (_, p2) = d2.act(ids2.agents[0], ids2.witnesses[0], 0, b"pay", b"ok", vec![]).unwrap();
-    let early: Vec<_> = (0..4).map(|i| d2.missed_seal(i, p2.epoch)).collect();
+    let early: Vec<_> = (0..4).map(|i| d2.missed_seal_corrupt(i, p2.epoch)).collect();
     assert!(blame(&d2.dir, &Evidence::MissedSeal { promise: p2, stmts: early }).is_empty());
+}
+
+#[test]
+fn honest_seal_gives_no_missed_seal_statement() {
+    let (mut d, ids) = setup();
+    let (_, p) = d.act(ids.agents[0], ids.witnesses[0], 0, b"pay", b"ok", vec![]).unwrap();
+    d.seal();
+    // every member holds the cosigned checkpoint, so none signs
+    for i in 0..4 {
+        assert!(d.missed_seal(i, p.epoch).is_none());
+    }
+}
+
+#[test]
+fn selective_delivery_is_convicted() {
+    // N = 4, k = 3: the log server sends the checkpoint of epoch t to only
+    // two members, so no cosignature with k signers forms
+    let (mut d, ids) = setup();
+    let (_, p) = d.act(ids.agents[0], ids.witnesses[0], 0, b"pay", b"ok", vec![]).unwrap();
+    let t = p.epoch;
+    d.seal_recipients = Some(vec![0, 1]);
+    let scp = d.seal();
+    assert_eq!(scp.bitmap.iter().filter(|b| **b).count(), 2);
+    // under the earlier rule only the two members that received no
+    // checkpoint would sign: fewer than k, so nobody would be blamed
+    let old_rule: Vec<_> = (2..4).map(|i| d.missed_seal_corrupt(i, t)).collect();
+    assert!(blame(&d.dir, &Evidence::MissedSeal { promise: p.clone(), stmts: old_rule }).is_empty());
+    // under the rule of the paper every honest member without a k-cosigned
+    // checkpoint signs, including the two that cosigned
+    let stmts: Vec<_> = (0..4).map(|i| d.missed_seal(i, t).expect("honest member signs")).collect();
+    assert_eq!(blame(&d.dir, &Evidence::MissedSeal { promise: p, stmts }), vec![Culprit::LogServer]);
+    // a member that signed a missed-seal statement never cosigns t later
+    assert!(d.committee.msd_signed.iter().all(|e| e.contains(&t)));
+}
+
+#[test]
+fn blame_admits_published_keys_only_through_key_records() {
+    let (mut d, ids) = setup();
+    let a = ids.agents[0];
+    let w = ids.witnesses[0];
+    d.seal();
+    let t = d.epoch();
+    // a sub-agent spawned in epoch t equivocates on a counter
+    let (sub, _) = d.spawn_subagent(a, 4);
+    let (s1, g1) = d.agent_statement(sub, w, 1, b"pay 10", vec![]);
+    d.agents.get_mut(&sub).unwrap().ctr -= 1;
+    let (s2, g2) = d.agent_statement(sub, w, 1, b"pay 1000", vec![]);
+    let scp = d.seal();
+    let e = Evidence::AgentEquivocation { s1, sig1: g1, s2, sig2: g2 };
+    // without the key record that admits the sub-agent's chain, Blame uses
+    // no chain for it
+    assert!(blame(&d.dir, &e).is_empty());
+    // with the KEY record and its inclusion proof under the cosigned
+    // checkpoint, the sub-agent is blamed
+    let (rec, sig) = d.key_records.iter().find(|(k, _)| k.party == sub).cloned().unwrap();
+    let leaf = Record::Key(rec.clone()).leaf();
+    let pos = d.log.leaves.iter().position(|l| *l == leaf).unwrap();
+    let path = inclusion_proof(pos, &d.log.leaves[..scp.cp.size as usize]);
+    let kp = KeyProof { rec, sig, scp: scp.clone(), pos: pos as u64, path };
+    assert_eq!(blame_with_keys(&d.dir, &e, &[kp.clone()]), vec![Culprit::Agent(sub)]);
+    // a chain merely published under an honest agent's identifier frames
+    // nobody: Blame needs a key record that admits it
+    let tn = d.epoch();
+    let (rogue, rogue_pub) = wdal::keys::register_at(a, tn, 4, b"rogue");
+    d.dir.dyn_pubs.insert(rogue.rt, rogue_pub);
+    let b1 = d.agent_statement_body(a, w, 0, b"x", vec![]);
+    let mut b2 = d.agent_statement_body(a, w, 0, b"y", vec![]);
+    b2.ctr = b1.ctr;
+    let f1 = sign_with(&rogue.leak(), &rogue.rt, b1.epoch, tag::ACT, &b1.ser());
+    let f2 = sign_with(&rogue.leak(), &rogue.rt, b2.epoch, tag::ACT, &b2.ser());
+    assert_eq!(b1.epoch, tn);
+    // the rogue chain does verify these signatures, so only the key-record
+    // rule keeps Blame from convicting the honest agent
+    assert!(wdal::audit::verify_one(&d.dir.dyn_pubs[&rogue.rt].epk(tn), &wdal::aug_msg(tag::ACT, &rogue.rt, tn, &b1.ser()), &f1));
+    let frame = Evidence::AgentEquivocation { s1: b1, sig1: f1, s2: b2, sig2: f2 };
+    assert!(blame(&d.dir, &frame).is_empty());
+    assert!(blame_with_keys(&d.dir, &frame, &[kp]).is_empty());
 }
 
 #[test]

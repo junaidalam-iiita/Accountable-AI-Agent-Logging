@@ -89,6 +89,13 @@ pub struct Deployment {
     pub sealed: Vec<(Vec<Record>, Option<Signature>, SignedCheckpoint)>,
     pub delegs: HashMap<H32, Deleg>,
     pub committee_signers: Vec<usize>,
+    /// Attack: if set, the log server sends the epoch's checkpoint for
+    /// cosigning, and delivers the result, only to these members
+    /// (selective delivery). An honest log server sends it to every member.
+    pub seal_recipients: Option<Vec<usize>>,
+    /// KEY records logged by spawns and rotations, with the issuer's
+    /// signature, so that evidence can carry them to Blame.
+    pub key_records: Vec<(KeyRec, Signature)>,
     /// Time spent in the witnesses' batched receipt-promise checks at the
     /// last seal (microseconds) and the number of promises checked.
     pub last_batch: (f64, usize),
@@ -185,6 +192,7 @@ impl Deployment {
         let witnesses: HashMap<u32, KeyChain> = ids.witnesses.iter().map(|i| (*i, reg(*i))).collect();
         let members = ids.committee.iter().map(|i| reg(*i)).collect();
         let log = LogServer::new(reg(ids.log));
+        let log_pub = parties[&ids.log].clone();
         let dir = Directory {
             parties,
             principals: ids.principals.iter().copied().collect::<HashSet<_>>(),
@@ -203,7 +211,11 @@ impl Deployment {
             Deployment {
                 dir,
                 log,
-                committee: Committee::new(members),
+                committee: {
+                    let mut c = Committee::new(members);
+                    c.log_pub = Some(log_pub);
+                    c
+                },
                 principals,
                 agents,
                 witnesses,
@@ -213,6 +225,8 @@ impl Deployment {
                 sealed: vec![],
                 delegs: HashMap::new(),
                 committee_signers,
+                seal_recipients: None,
+                key_records: vec![],
                 last_batch: (0.0, 0),
                 rcpt_hash: HashMap::new(),
                 next_id: next,
@@ -270,6 +284,7 @@ impl Deployment {
         let keygen_us = t0.elapsed().as_secs_f64() * 1e6;
         let k = KeyRec { party: sub, issuer: parent, rt: kc.rt, t_start: t, t_max, epoch: t };
         let s = self.agents[&parent].key.sign(tag::KEY, &k.ser());
+        self.key_records.push((k.clone(), s.clone()));
         self.dir.dyn_pubs.insert(kc.rt, pubrec);
         self.log.append(Record::Key(k), &[s], &self.dir).expect("KEY record rejected");
         self.agents.insert(sub, AgentState { key: kc, ctr: 0, prev: [0u8; 32], h_dlg: [0u8; 32], next: None });
@@ -283,6 +298,7 @@ impl Deployment {
         let (kc, pubrec) = register_at(agent, t + 1, t_max, b"wdal-rotation");
         let k = KeyRec { party: agent, issuer: agent, rt: kc.rt, t_start: t + 1, t_max, epoch: t };
         let s = self.agents[&agent].key.sign(tag::KEY, &k.ser());
+        self.key_records.push((k.clone(), s.clone()));
         self.dir.dyn_pubs.insert(kc.rt, pubrec);
         self.log.append(Record::Key(k), &[s], &self.dir).expect("KEY record rejected");
         self.agents.get_mut(&agent).unwrap().next = Some(kc);
@@ -693,10 +709,18 @@ impl Deployment {
         Some(crate::blame::Evidence::CaveatViolation { stmt: ev.stmt.clone(), acc: ev.sig_acc.clone(), req: req.to_vec(), rho: ev.rho_req, chain })
     }
 
-    /// Committee member `idx` states that no checkpoint for epoch `t`
-    /// reached it by the deadline, signing with its current epoch key.
-    /// Returns (member id, signing epoch, signature).
-    pub fn missed_seal(&self, idx: usize, t: u32) -> (u32, u32, Signature) {
+    /// Honest committee member `idx` applies the missed-seal rule to epoch
+    /// `t`: it signs only past the deadline and only if it holds no
+    /// checkpoint of `t` with k valid cosignatures. Returns (member id,
+    /// signing epoch, signature), or `None` if the rule does not let it sign.
+    pub fn missed_seal(&mut self, idx: usize, t: u32) -> Option<(u32, u32, Signature)> {
+        let id = self.dir.committee[idx];
+        self.committee.missed_seal(idx, t).map(|(e, s)| (id, e, s))
+    }
+
+    /// A corrupt member signs a missed-seal statement regardless of the rule
+    /// (used to test that Blame rejects statements signed too early).
+    pub fn missed_seal_corrupt(&self, idx: usize, t: u32) -> (u32, u32, Signature) {
         let k = &self.committee.members[idx];
         (self.dir.committee[idx], k.epoch, k.sign(tag::MSD, &crate::blame::missed_seal_body(t)))
     }
@@ -771,8 +795,12 @@ impl Deployment {
         }
         self.last_batch = (t_batch.elapsed().as_secs_f64() * 1e6, n_batch);
         let start = self.log.epoch_start;
-        let signers = self.committee_signers.clone();
+        let all: Vec<usize> = (0..self.committee.members.len()).collect();
+        let recipients = self.seal_recipients.clone().unwrap_or(all);
+        let signers: Vec<usize> = self.committee_signers.iter().copied().filter(|i| recipients.contains(i)).collect();
         let (scp, agg) = self.log.seal(&mut self.committee, &signers);
+        // the log server sends the cosigned checkpoint to the members
+        self.committee.deliver(&scp, &recipients, &self.dir);
         let recs = self.log.records[start..].to_vec();
         self.sealed.push((recs, agg, scp.clone()));
         for k in self.principals.values_mut() {

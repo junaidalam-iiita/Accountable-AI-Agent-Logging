@@ -158,9 +158,10 @@ impl Directory {
     pub fn rt_in_use(&self, rt: &H32) -> bool {
         self.dyn_pubs.contains_key(rt) || self.parties.values().any(|p| &p.rt == rt)
     }
-    /// The published chain covering epoch t for `id` (latest start wins).
-    /// Used where no audit state is at hand (blame evidence is assumed to
-    /// carry the KEY record that admits a dynamic chain).
+    /// The published chain covering epoch t for `id` (latest start wins),
+    /// without checking that a KEY record admits it. Not used by Audit or
+    /// Blame, which admit a published chain only through a key record
+    /// (`key_for` here, `blame::KeyProof` in Blame).
     pub fn pub_at(&self, id: u32, t: u32) -> Option<&PartyPub> {
         let dynamic = self.dyn_pubs.values().filter(|p| p.id == id && p.covers(t)).max_by_key(|p| p.t_start);
         dynamic.or_else(|| self.parties.get(&id).filter(|p| p.covers(t)))

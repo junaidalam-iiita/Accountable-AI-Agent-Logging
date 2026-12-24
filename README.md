@@ -103,7 +103,7 @@ Cases 7 and 9 rely on a delay bound $\Delta$; under it, an honest log server is 
 - An **MCP gateway** (streamable HTTP) that acts as an executor in front of real AgentDojo tools, with baselines: a plain gateway, a gateway that waits for a Rekor-v1-style transparency-log entry, Tracekit and Sello, plus a live run in which a local open-weight model chooses every call
 - The **committee relay** for censorship (Blame case 9), run end to end in the gateway
 - **Symbolic proofs** in ProVerif for the action ordering and for Blame cases 1 to 4, 6 and 8, each with a sanity variant that must fail
-- **Testing beyond scripted attacks**: 60 tests, randomized adversarial tests and a mutation check
+- **Testing beyond scripted attacks**: 63 tests (including a selective-delivery attack on sealing and a framing attempt through a published key chain), randomized adversarial tests and a mutation check
 - All **raw measurements** behind the paper, with the recorded environment
 
 Out of scope: multi-host deployment, a real Rekor or Tessera instance as a baseline, and the replicated sequencer, which the paper describes but this prototype does not implement. Some protocol rules of the paper are simulated rather than enforced by the roles' own code; see [Differences Between the Prototype and the Paper](#️-differences-between-the-prototype-and-the-paper).
@@ -156,7 +156,7 @@ Accountable-AI-Agent-Logging/
 │       ├── detect.rs             # Detection and provenance on the AgentDojo injection runs
 │       └── wdal_service.rs       # Agent, executor, log server and committee member as separate processes
 ├── tests/
-│   ├── protocol.rs             # 47 protocol tests: honest audits, every finding, rejection and Blame case
+│   ├── protocol.rs             # 50 protocol tests: honest audits, every finding, rejection and Blame case
 │   ├── fuzz.rs                 # Randomized adversarial tests (honest runs, tampering, misbehaving log server)
 │   └── frame.rs                # Non-frameability on malformed evidence
 ├── gateway/                  # MCP gateway experiments (Python)
@@ -248,7 +248,7 @@ test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
   Running tests/fuzz.rs
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
   Running tests/protocol.rs
-test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 50 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 - `tests/protocol.rs` covers honest audits, every audit finding, every rejection and every Blame case, all arrival orders of parallel calls, delegation and caveats, sub-agents, key rotation and the committee relay
@@ -408,16 +408,16 @@ The `Dockerfile` pins the same toolchain and package versions. It was not built 
 
 [🔝 Back to Top](#accountable-ai-agent-logging)
 
-The prototype implements every role and every Blame case, but some rules that the paper's proofs rely on are simulated by the test drivers rather than enforced by the roles' own code. The tests therefore show that Blame convicts correctly on the evidence these rules produce, not that the roles take the right decisions themselves. The supplement of the paper states the same list.
+The prototype implements every role and every Blame case. The committee members' rules and the key-record check in Blame are enforced by the code (since `v1.0-tdsc`, see [CHANGELOG.md](./CHANGELOG.md)); the rules below are still simulated by the test drivers or absent. The supplement of the paper states the same list.
 
-- **Committee members.** `Committee::cosign` takes the previous checkpoint from the log server and does not keep a once-per-epoch record or verify the log server's signature itself. `missed_seal` signs on request, and the tests call it directly. The paper's rule is that an honest member signs a missed-seal statement when it holds no checkpoint with *k* cosignatures by the deadline, even if it cosigned one; the code follows the earlier rule (no checkpoint received), and the selective-delivery attack that motivated the change is not among the tests.
+- **Committee members (enforced).** Each member checks the log server's signature on a checkpoint, cosigns at most once per epoch and only a checkpoint that extends the one it last cosigned, and follows the paper's missed-seal rule: past the deadline, a member that holds no checkpoint with *k* valid cosignatures signs a missed-seal statement, even if it cosigned one, and never cosigns that epoch afterwards (`Committee` in `src/log.rs`). In the simulation the deadline is reached when the member's key has moved past the epoch. The test `selective_delivery_is_convicted` shows that a log server that sends its checkpoint to only some members is convicted, and that the earlier rule would not convict it.
 - **Grace window.** The log server's hard check requires the current epoch; the grace window for records signed just before an epoch boundary, and the late logging of receipts, are not implemented. `scripts/epoch_boundary.py` only measures how many records would need it.
 - **Threshold executors.** One party checks the promise on behalf of all co-executors; separate release of execution-authorization shares is not implemented.
-- **Key records in Blame.** `blame.rs` looks up keys with `pub_at`, which accepts any published chain for an identifier. The paper requires that evidence carry the key records that admit a key outside the directory, with inclusion proofs, and that Blame verify them (`key_for` in `audit.rs` does this check for the audit, but Blame does not use it yet).
+- **Key records in Blame (enforced).** Blame uses a key chain outside the directory only if the evidence carries the key record that admits it, with an inclusion proof under a cosigned checkpoint and the issuer's signature (`blame_with_keys` and `KeyProof` in `src/blame.rs`). A chain that is merely published frames nobody (test `blame_admits_published_keys_only_through_key_records`). The prototype uses numeric identifiers and relies on the audit's fresh-identifier check; the paper's identifiers derived from the issuer and the new commitment are not implemented, and Blame instead refuses two conflicting spawn records for one identifier.
 - **Durable execution state.** The fault harness crashes executors after they stored a receipt and agents before they recorded completion, and restarts them from their stored state. The full state machine of the supplement (states from RECEIVED to COMMITTED, recovery with idempotency keys) is not implemented, and crashes during the external call are not tested.
 - **Scheme identifiers.** Records do not carry an algorithm identifier, so migration between signature schemes is described in the paper but not implemented.
 
-These are prototype limitations; they do not change the measured costs, and fixing them is listed under future extensions below.
+These are prototype limitations; they do not change the measured costs, and fixing them is listed under future extensions below. The raw results in `results/` were produced before the committee and Blame fixes; those fixes add one signature check per member at sealing and change no other measured path.
 
 ## 🔮 Possible Future Extensions of this Work
 
@@ -429,7 +429,7 @@ These are prototype limitations; they do not change the measured costs, and fixi
 - Extending the ProVerif models to the delay-dependent Blame cases 7 and 9
 - Running executors inside trusted execution environments, so that local actions and internal tools can be covered without a separate host
 - A tighter security reduction for the forward-secure aggregate signature
-- Enforcing in code the rules that the prototype currently simulates (members' once-per-epoch and missed-seal rules, the grace window, key records in Blame, the executor's durable state machine)
+- Enforcing in code the rules that the prototype still simulates (the grace window with promises that name an epoch and an offset, threshold share release, the executor's durable state machine, scheme identifiers)
 - Crash injection at every transition of the executor's state machine, executor-bypass tests in a real deployment, and the privacy attacks listed in the supplement
 
 ## 📚 References

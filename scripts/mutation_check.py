@@ -23,7 +23,7 @@ MUTANTS = [
     ("blame 3: convict on one statement twice", "src/blame.rs", "                && s1 != s2\n", "                && true\n"),
     ("blame 6: convict on one receipt twice", "src/blame.rs", "                && r1 != r2\n", "                && true\n"),
     ("blame 7: one statement short of the threshold", "src/blame.rs", "            if members.len() >= dir.threshold {\n                vec![Culprit::LogServer]", "            if members.len() + 1 >= dir.threshold {\n                vec![Culprit::LogServer]"),
-    ("blame 9: accept timeouts not signed by members", "src/blame.rs", "                if dir.committee.contains(m) && *t_sig >= *epoch && party_sig_ok(dir, *m, *t_sig, tag::TMO, &timeout_body(h, *epoch), s) {", "                if dir.committee.contains(m) && *t_sig >= *epoch {"),
+    ("blame 9: accept timeouts not signed by members", "src/blame.rs", "                if dir.committee.contains(m) && *t_sig >= *epoch && party_sig_ok(dir, keys, *m, *t_sig, tag::TMO, &timeout_body(h, *epoch), s) {", "                if dir.committee.contains(m) && *t_sig >= *epoch {"),
     ("blame 8: accept an unopened request", "src/blame.rs", "            if crate::sim::commit(b\"REQ\", req, rho) != stmt.h_req {\n                return vec![];", "            if false && crate::sim::commit(b\"REQ\", req, rho) != stmt.h_req {\n                return vec![];"),
 ]
 
